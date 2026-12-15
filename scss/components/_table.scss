@@ -1,0 +1,17 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}table-wrap { width: 100%; overflow-x: auto; border: 0.0625rem solid var(--nyx-border); border-radius: var(--nyx-radius-lg); }
+  .#{$nyx-prefix}table { width: 100%; border-collapse: collapse; font-size: var(--nyx-fs-sm); }
+  .#{$nyx-prefix}table caption { padding: .75rem 1rem; color: var(--nyx-text-muted); text-align: start; }
+  .#{$nyx-prefix}table :is(th, td) { padding: .75rem 1rem; text-align: start; border-block-end: 0.0625rem solid var(--nyx-border); }
+  .#{$nyx-prefix}table th { color: var(--nyx-text-muted); background: var(--nyx-surface-sunken); font-size: var(--nyx-fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .#{$nyx-prefix}table tbody tr:last-child td { border-block-end: 0; }
+  .#{$nyx-prefix}table tbody tr:hover { background: var(--nyx-surface-sunken); }
+  .#{$nyx-prefix}table--striped tbody tr:nth-child(even) { background: color-mix(in srgb, var(--nyx-surface-sunken) 55%, var(--nyx-surface)); }
+  .#{$nyx-prefix}table--striped tbody tr:nth-child(even):hover { background: var(--nyx-surface-sunken); }
+  .#{$nyx-prefix}table--compact :is(th, td) { padding: .375rem .625rem; }
+  .#{$nyx-prefix}table th[aria-sort] { cursor: pointer; }
+  .#{$nyx-prefix}table th[aria-sort]::after { content: "▲"; margin-inline-start: .4em; font-size: .7em; vertical-align: middle; }
+  .#{$nyx-prefix}table th[aria-sort="descending"]::after { content: "▼"; }
+}

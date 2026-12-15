@@ -1,0 +1,17 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}offcanvas { position: fixed; inset-block: 0; inset-inline-start: 0; z-index: var(--nyx-z-modal); width: min(24rem, 88vw); max-width: 100%; height: 100dvh; margin: 0; padding: 0; color: var(--nyx-text); background: var(--nyx-surface-raised); border: 0; border-inline-end: 0.0625rem solid var(--nyx-border); box-shadow: var(--nyx-shadow-xl); transform: translateX(-105%); transition: transform var(--nyx-duration) var(--nyx-ease); }
+  .#{$nyx-prefix}offcanvas[open] { transform: translateX(0); }
+  .#{$nyx-prefix}offcanvas::backdrop { background: rgb(2 6 23 / .5); }
+  // Only the inner edge (the one facing the page content) carries a divider:
+  // inline-end for a start-anchored panel, inline-start for an end-anchored
+  // panel, block-start for a bottom sheet.
+  .#{$nyx-prefix}offcanvas--end { inset-inline-start: auto; inset-inline-end: 0; border-inline: 0; border-inline-start: 0.0625rem solid var(--nyx-border); transform: translateX(105%); }
+  .#{$nyx-prefix}offcanvas--bottom { inset-block-start: auto; inset-block-end: 0; width: 100%; height: min(70dvh, 40rem); border-inline-end: 0; border-block-start: 0.0625rem solid var(--nyx-border); transform: translateY(105%); }
+  .#{$nyx-prefix}offcanvas--bottom[open] { transform: translateY(0); }
+  .#{$nyx-prefix}offcanvas__header, .#{$nyx-prefix}offcanvas__footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem; }
+  .#{$nyx-prefix}offcanvas__header { border-block-end: 0.0625rem solid var(--nyx-border); }
+  .#{$nyx-prefix}offcanvas__body { padding: 1rem; overflow: auto; }
+  @include nyx-motion-reduce { .#{$nyx-prefix}offcanvas { transition: none; } }
+}

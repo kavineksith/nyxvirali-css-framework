@@ -1,0 +1,39 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+@layer nyxvirali.layout {
+  .#{$nyx-prefix}row {
+    display: grid;
+    grid-template-columns: repeat(var(--nyx-grid-cols, #{$nyx-grid-columns}), minmax(0, 1fr));
+    gap: var(--nyx-gutter, #{$nyx-gutter});
+    min-width: 0;
+  }
+  .#{$nyx-prefix}row--tight { --nyx-gutter: .5rem; }
+  .#{$nyx-prefix}row--loose { --nyx-gutter: 2rem; }
+  .#{$nyx-prefix}row--flush { --nyx-gutter: 0; }
+  .#{$nyx-prefix}row--auto { grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+  @for $i from 1 through $nyx-grid-columns {
+    .#{$nyx-prefix}col-#{$i} { grid-column: span #{$i} / span #{$i}; min-width: 0; }
+  }
+  .#{$nyx-prefix}col-full { grid-column: 1 / -1; min-width: 0; }
+  .#{$nyx-prefix}col-auto { grid-column: auto; }
+  @for $i from 1 through ($nyx-grid-columns - 1) {
+    .#{$nyx-prefix}offset-#{$i} { grid-column-start: #{$i + 1}; }
+  }
+  @each $breakpoint, $width in $nyx-breakpoints {
+    @include nyx-media($breakpoint) {
+      // `min-width: 0` on every column variant (base and responsive) defeats
+      // the grid `auto` minimum so long unbreakable content cannot overflow
+      // the track — including columns that only use a responsive class.
+      @for $i from 1 through $nyx-grid-columns {
+        .#{$nyx-prefix}col-#{$breakpoint}-#{$i} { grid-column: span #{$i} / span #{$i}; min-width: 0; }
+      }
+      .#{$nyx-prefix}col-#{$breakpoint}-full { grid-column: 1 / -1; min-width: 0; }
+      .#{$nyx-prefix}col-#{$breakpoint}-auto { grid-column: auto; min-width: 0; }
+      @for $i from 1 through ($nyx-grid-columns - 1) {
+        .#{$nyx-prefix}offset-#{$breakpoint}-#{$i} { grid-column-start: #{$i + 1}; }
+      }
+      @each $count in (2, 3, 4, 6, 12) { .#{$nyx-prefix}row--#{$breakpoint}-#{$count} { --nyx-grid-cols: #{$count}; } }
+    }
+  }
+}

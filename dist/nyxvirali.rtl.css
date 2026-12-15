@@ -1,0 +1,30 @@
+@layer nyxvirali.reset, nyxvirali.tokens, nyxvirali.base, nyxvirali.layout, nyxvirali.components, nyxvirali.utilities;
+@layer nyxvirali.utilities {
+  [dir=rtl] .nyx-accordion__trigger::after {
+    rotate: -45deg;
+  }
+  [dir=rtl] .nyx-accordion details[open] > .nyx-accordion__trigger::after {
+    rotate: 135deg;
+  }
+  [dir=rtl] .nyx-carousel__control {
+    scale: -1 1;
+  }
+  [dir=rtl] .nyx-offcanvas:not([open]) {
+    transform: translateX(105%);
+  }
+  [dir=rtl] .nyx-offcanvas--end:not([open]) {
+    transform: translateX(-105%);
+  }
+  [dir=rtl] :is(input[type=email], input[type=url], input[type=tel], input[type=number], input[type=date], input[type=datetime-local], input[type=month], input[type=time]) {
+    direction: ltr;
+  }
+  [dir=rtl] .nyx-select:not([multiple]):not([size]) {
+    background-position: left 0.75rem center;
+  }
+  [dir=rtl] .nyx-tree__node[aria-expanded]:not([aria-expanded=true])::before {
+    rotate: 45deg;
+  }
+  [dir=rtl] .nyx-tree__node[aria-expanded=true]::before {
+    rotate: -45deg;
+  }
+}

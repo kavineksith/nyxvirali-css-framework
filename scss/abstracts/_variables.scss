@@ -1,0 +1,37 @@
+@use "custom" as *;
+@use "sass:map";
+
+// Feature flags, grid math, z-index scale and other DERIVED constants. The
+// raw design tokens (`$nyx-prefix`, `$nyx-palette`, `$nyx-tokens-light` /
+// `$nyx-tokens-dark`, `$nyx-font-family-*`, `$nyx-font-sizes`, `$nyx-spacer`,
+// `$nyx-gutter`, `$nyx-container-padding`, `$nyx-radius`, `$nyx-duration`,
+// `$nyx-ease`, `$nyx-breakpoints`, `$nyx-container-max`) are declared ONCE in
+// `_custom.scss` and brought into scope by `@use "custom" as *;` above — they
+// are NOT re-declared here (Sass `@use` forbids a var/map living in two
+// modules). Anything below that DERIVES from a moved var resolves through
+// that `@use as *`.
+$nyx-enable-fluid: true !default;
+$nyx-enable-dark-mode: true !default;
+$nyx-utility-important: false !default;
+$nyx-grid-columns: 12 !default;
+// Touch-target minimum (WCAG 2.5.8 / 2.5.5). Fluid so the minimum scales
+// mildly with the viewport while never dropping below 2.75rem (44px at the
+// 16px browser default). At a 24px user root the floor becomes ~66px.
+$nyx-touch-target: clamp(2.75rem, 2.625rem + 0.5vw, 3rem) !default;
+
+// 11-step spacing scale derived from `$nyx-spacer` (declared in `_custom.scss`
+// and in scope via `@use "custom" as *;`). Each step is a multiplier of the
+// unit, so changing `$nyx-spacer` rescales the whole system without touching
+// this map. The `nyx-m*`, `nyx-p*`, `nyx-gap-*` utility families and every
+// component's padding read from this derived scale.
+$nyx-spacers: (0: 0, 1: $nyx-spacer * .25, 2: $nyx-spacer * .5, 3: $nyx-spacer * .75, 4: $nyx-spacer, 5: $nyx-spacer * 1.5, 6: $nyx-spacer * 2, 7: $nyx-spacer * 2.5, 8: $nyx-spacer * 3, 9: $nyx-spacer * 4, 10: $nyx-spacer * 5) !default;
+
+// Typographic constants (not brand decisions): font weights, line-heights and
+// letter-spacing. These stay in `_variables.scss` because they are typographic
+// ratios, not configurable brand tokens — 1.55 for body copy is the reading-
+// comfort floor and 1.2 for large headings prevents line collision. Override
+// only if your brand face has unusual metrics.
+$nyx-font-weight: ("normal": 400, "medium": 500, "semibold": 600, "bold": 700) !default;
+$nyx-line-height: ("tight": 1.2, "snug": 1.35, "normal": 1.55, "relaxed": 1.75) !default;
+$nyx-letter-spacing: ("tighter": -.05em, "tight": -.02em, "normal": 0, "wide": .02em, "wider": .05em, "widest": .1em) !default;
+$nyx-z: ("dropdown": 1000, "sticky": 1010, "fixed": 1020, "backdrop": 1040, "modal": 1050, "popover": 1060, "tooltip": 1070, "toast": 1080) !default;

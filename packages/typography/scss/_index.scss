@@ -1,0 +1,19 @@
+@use "nyxvirali-css-framework/scss/abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}prose {
+    max-width: 68ch; color: var(--nyx-text); font-size: var(--nyx-fs-base); line-height: 1.75;
+    > * + * { margin-block-start: 1.25em; }
+    :is(h1, h2, h3, h4) { color: var(--nyx-text); font-weight: 700; line-height: 1.2; margin-block: 1.8em .65em; }
+    h1 { font-size: var(--nyx-fs-4xl); } h2 { font-size: var(--nyx-fs-3xl); } h3 { font-size: var(--nyx-fs-2xl); } h4 { font-size: var(--nyx-fs-xl); }
+    a { color: var(--nyx-primary); text-decoration: underline; text-underline-offset: 2px; &:hover { color: var(--nyx-primary-hover); } }
+    code { padding: .1em .3em; color: var(--nyx-text); background: var(--nyx-surface-sunken); border-radius: var(--nyx-radius-sm); font-family: var(--nyx-font-mono); font-size: .9em; }
+    pre { padding: 1rem; overflow-x: auto; background: var(--nyx-surface-sunken); border: 1px solid var(--nyx-border); border-radius: var(--nyx-radius-md); code { padding: 0; background: none; } }
+    blockquote { padding-inline-start: 1rem; color: var(--nyx-text-muted); border-inline-start: 3px solid var(--nyx-border-strong); }
+    ul, ol { padding-inline-start: 1.5em; } li + li { margin-block-start: .5em; }
+    img, video { border-radius: var(--nyx-radius-md); }
+    hr { border: 0; border-block-start: 1px solid var(--nyx-border); margin-block: 2.5em; }
+    table { width: 100%; border-collapse: collapse; font-size: var(--nyx-fs-sm); :is(th, td) { padding: .5rem .75rem; border-block-end: 1px solid var(--nyx-border); text-align: start; } th { background: var(--nyx-surface-sunken); } }
+    &--sm { font-size: var(--nyx-fs-sm); } &--lg { font-size: var(--nyx-fs-lg); }
+  }
+}

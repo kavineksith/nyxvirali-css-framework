@@ -1,0 +1,81 @@
+@use "sass:list";
+@use "../abstracts" as *;
+@use "../abstracts/utilities-extended" as ext;
+@use "api";
+
+@mixin nyx-generate-extended($utilities: ext.$nyx-utilities-extended) {
+  @include api.nyx-generate-utilities($utilities);
+}
+
+@mixin nyx-generate-palette {
+  @each $family, $shades in $nyx-palette {
+    @each $shade, $color in $shades {
+      @include api.nyx-emit-class("#{$nyx-prefix}text-#{$family}-#{$shade}", color, $color);
+      @include api.nyx-emit-class("#{$nyx-prefix}bg-#{$family}-#{$shade}", background-color, $color);
+      @include api.nyx-emit-class("#{$nyx-prefix}border-#{$family}-#{$shade}", border-color, $color);
+    }
+  }
+}
+
+@mixin nyx-generate-divide {
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "#{$nyx-prefix}divide-x") {
+    .#{$nyx-prefix}divide-x > :not([hidden]) ~ :not([hidden]) { border-inline-start: 0.0625rem solid var(--nyx-border); }
+  }
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "#{$nyx-prefix}divide-y") {
+    .#{$nyx-prefix}divide-y > :not([hidden]) ~ :not([hidden]) { border-block-start: 0.0625rem solid var(--nyx-border); }
+  }
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "#{$nyx-prefix}divide-x-0") {
+    .#{$nyx-prefix}divide-x-0 > :not([hidden]) ~ :not([hidden]) { border-inline-start: 0; }
+  }
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "#{$nyx-prefix}divide-y-0") {
+    .#{$nyx-prefix}divide-y-0 > :not([hidden]) ~ :not([hidden]) { border-block-start: 0; }
+  }
+}
+
+@mixin nyx-generate-border-sides {
+  @each $suffix, $logical in (t: block-start, b: block-end, s: inline-start, e: inline-end) {
+    $property: border-#{$logical};
+    @include api.nyx-emit-class("#{$nyx-prefix}border-#{$suffix}", $property, 0.0625rem solid var(--nyx-border));
+  }
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "#{$nyx-prefix}border-x") {
+    .#{$nyx-prefix}border-x { border-inline: 0.0625rem solid var(--nyx-border); }
+  }
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "#{$nyx-prefix}border-y") {
+    .#{$nyx-prefix}border-y { border-block: 0.0625rem solid var(--nyx-border); }
+  }
+}
+
+@mixin nyx-generate-ring {
+  @include api.nyx-emit-class("#{$nyx-prefix}ring", box-shadow, 0 0 0 0.125rem var(--nyx-focus));
+  @include api.nyx-emit-class("#{$nyx-prefix}ring-0", box-shadow, none);
+  @include api.nyx-emit-class("#{$nyx-prefix}ring-1", box-shadow, 0 0 0 0.0625rem var(--nyx-focus));
+  @include api.nyx-emit-class("#{$nyx-prefix}ring-2", box-shadow, 0 0 0 0.125rem var(--nyx-focus));
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "#{$nyx-prefix}ring-offset-2") {
+    .#{$nyx-prefix}ring-offset-2 { outline: 0.125rem solid transparent; outline-offset: 0.125rem; }
+  }
+}
+
+@mixin nyx-generate-gradients {
+  @each $suffix, $direction in (to-r: to right, to-l: to left, to-b: to bottom) {
+    @include api.nyx-emit-class("#{$nyx-prefix}bg-gradient-#{$suffix}", background-image, linear-gradient($direction, var(--nyx-gradient-from), var(--nyx-gradient-to)));
+  }
+  @include api.nyx-emit-class("#{$nyx-prefix}from-primary", "--nyx-gradient-from", var(--nyx-primary));
+  @include api.nyx-emit-class("#{$nyx-prefix}to-info", "--nyx-gradient-to", var(--nyx-info));
+  @include api.nyx-emit-class("#{$nyx-prefix}to-success", "--nyx-gradient-to", var(--nyx-success));
+}
+
+@mixin nyx-generate-interaction-variants {
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "hover:nyx-underline") { .hover\:nyx-underline:hover { text-decoration: underline; } }
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "hover:nyx-no-underline") { .hover\:nyx-no-underline:hover { text-decoration: none; } }
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "hover:nyx-opacity-80") { .hover\:nyx-opacity-80:hover { opacity: .8; } }
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "focus:nyx-ring") { .focus\:nyx-ring:focus-visible { outline: 0.125rem solid var(--nyx-focus); outline-offset: 0.125rem; } }
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "active:nyx-scale-95") { .active\:nyx-scale-95:active { scale: .95; } }
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "rtl:nyx-rotate-180") { [dir="rtl"] .rtl\:nyx-rotate-180 { rotate: 180deg; } }
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "ltr:nyx-rotate-180") { [dir="ltr"] .ltr\:nyx-rotate-180 { rotate: 180deg; } }
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "motion-reduce:nyx-no-transition") {
+    @media (prefers-reduced-motion: reduce) { .motion-reduce\:nyx-no-transition { transition: none !important; animation: none !important; } }
+  }
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "print:nyx-hidden") {
+    @media print { .print\:nyx-hidden { display: none !important; } }
+  }
+}

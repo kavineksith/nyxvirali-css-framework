@@ -1,0 +1,13 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}skeleton { display: inline-block; color: transparent !important; background: linear-gradient(90deg, var(--nyx-surface-sunken) 0%, var(--nyx-border) 50%, var(--nyx-surface-sunken) 100%); background-size: 200% 100%; border-radius: var(--nyx-radius-md); animation: nyx-skeleton 1.4s ease-in-out infinite; pointer-events: none; user-select: none; }
+  .#{$nyx-prefix}skeleton--text { width: 100%; height: 1em; border-radius: var(--nyx-radius-sm); }
+  .#{$nyx-prefix}skeleton--title { width: 60%; height: 1.5em; }
+  .#{$nyx-prefix}skeleton--circle { border-radius: 50%; }
+  .#{$nyx-prefix}skeleton--sm { height: 1rem; }
+  .#{$nyx-prefix}skeleton--md { height: 3rem; }
+  .#{$nyx-prefix}skeleton--lg { height: 6rem; }
+  @keyframes nyx-skeleton { to { background-position: -200% 0; } }
+  @include nyx-motion-reduce { .#{$nyx-prefix}skeleton { animation: none; background: var(--nyx-surface-sunken); } }
+}

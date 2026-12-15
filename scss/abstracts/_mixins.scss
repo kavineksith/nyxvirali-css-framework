@@ -1,0 +1,56 @@
+@use "sass:map";
+@use "custom" as *;
+@use "variables" as v;
+
+@mixin nyx-media($breakpoint) {
+  @if not map.has-key($nyx-breakpoints, $breakpoint) { @error "Unknown breakpoint `#{$breakpoint}`."; }
+  @media (min-width: map.get($nyx-breakpoints, $breakpoint)) { @content; }
+}
+
+@mixin nyx-media-down($breakpoint) {
+  @if not map.has-key($nyx-breakpoints, $breakpoint) { @error "Unknown breakpoint `#{$breakpoint}`."; }
+  $width: map.get($nyx-breakpoints, $breakpoint);
+  // Subtract a tiny em sliver (scales with the user's root font) so the
+  // `max-width` boundary never overlaps the matching `min-width` query.
+  @media (max-width: $width - 0.01em) { @content; }
+}
+
+@mixin nyx-visually-hidden {
+  position: absolute !important;
+  width: 0.0625rem !important;
+  height: 0.0625rem !important;
+  padding: 0 !important;
+  margin: -0.0625rem !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@mixin nyx-focus-ring($offset: 0.125rem) {
+  &:focus-visible { outline: 0.125rem solid var(--nyx-focus); outline-offset: $offset; }
+  @media (forced-colors: active) { &:focus-visible { outline-color: Highlight; } }
+}
+
+@mixin nyx-motion-reduce { @media (prefers-reduced-motion: reduce) { @content; } }
+@mixin nyx-motion-safe { @media (prefers-reduced-motion: no-preference) { @content; } }
+
+@mixin nyx-transition($properties...) {
+  transition-property: $properties;
+  transition-duration: var(--nyx-duration);
+  transition-timing-function: var(--nyx-ease);
+  @include nyx-motion-reduce { transition-duration: 0ms; }
+}
+
+@mixin nyx-surface($radius: "lg", $shadow: "sm") {
+  background: var(--nyx-surface-raised);
+  border: 0.0625rem solid var(--nyx-border);
+  border-radius: var(--nyx-radius-#{$radius});
+  box-shadow: var(--nyx-shadow-#{$shadow});
+}
+
+@mixin nyx-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

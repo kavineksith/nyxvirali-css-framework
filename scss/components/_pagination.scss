@@ -1,0 +1,13 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}pagination { display: flex; flex-wrap: wrap; gap: .25rem; padding: 0; margin: 0; list-style: none; }
+  .#{$nyx-prefix}pagination__link { display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; min-height: 2.25rem; padding-inline: .625rem; color: var(--nyx-text); background: var(--nyx-surface); border: 0.0625rem solid var(--nyx-border); border-radius: var(--nyx-radius-md); font-size: var(--nyx-fs-sm); text-decoration: none; @include nyx-focus-ring(); &:hover { background: var(--nyx-surface-sunken); } }
+  .#{$nyx-prefix}pagination__link[aria-current="page"] { color: var(--nyx-primary-contrast); background: var(--nyx-primary); border-color: var(--nyx-primary); }
+  .#{$nyx-prefix}pagination__link[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+  // Height-pinned links must re-assert the touch target on phones (see the
+  // button partial for the cascade rationale).
+  @media (pointer: coarse) {
+    .#{$nyx-prefix}pagination__link { min-width: #{$nyx-touch-target}; min-height: #{$nyx-touch-target}; }
+  }
+}

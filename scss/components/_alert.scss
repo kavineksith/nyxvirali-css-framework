@@ -1,0 +1,16 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}alert { position: relative; display: flex; align-items: flex-start; gap: .75rem; padding: .875rem 1rem; color: var(--nyx-text); background: var(--nyx-surface-sunken); border: 0.0625rem solid var(--nyx-border); border-radius: var(--nyx-radius-md); }
+  .#{$nyx-prefix}alert__body { flex: 1; min-width: 0; font-size: var(--nyx-fs-sm); }
+  .#{$nyx-prefix}alert__close { flex: 0 0 auto; padding: .125rem .25rem; color: currentColor; opacity: .65; background: transparent; border: 0; &:hover { opacity: 1; } }
+  // Padding-sized buttons must re-assert the touch target on phones (see the
+  // button partial for the cascade rationale).
+  @media (pointer: coarse) {
+    .#{$nyx-prefix}alert__close { min-width: #{$nyx-touch-target}; min-height: #{$nyx-touch-target}; }
+  }
+  .#{$nyx-prefix}alert--success { color: var(--nyx-success); background: var(--nyx-success-subtle); border-color: color-mix(in srgb, var(--nyx-success) 25%, transparent); }
+  .#{$nyx-prefix}alert--warning { color: var(--nyx-warning); background: var(--nyx-warning-subtle); border-color: color-mix(in srgb, var(--nyx-warning) 25%, transparent); }
+  .#{$nyx-prefix}alert--danger { color: var(--nyx-danger); background: var(--nyx-danger-subtle); border-color: color-mix(in srgb, var(--nyx-danger) 25%, transparent); }
+  .#{$nyx-prefix}alert--info { color: var(--nyx-info); background: var(--nyx-info-subtle); border-color: color-mix(in srgb, var(--nyx-info) 25%, transparent); }
+}

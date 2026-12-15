@@ -1,0 +1,17 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}input:user-invalid, .#{$nyx-prefix}select:user-invalid, .#{$nyx-prefix}textarea:user-invalid,
+  .#{$nyx-prefix}input.is-invalid, .#{$nyx-prefix}select.is-invalid, .#{$nyx-prefix}textarea.is-invalid { border-color: var(--nyx-danger); }
+  .#{$nyx-prefix}input:user-valid, .#{$nyx-prefix}select:user-valid, .#{$nyx-prefix}textarea:user-valid,
+  .#{$nyx-prefix}input.is-valid, .#{$nyx-prefix}select.is-valid, .#{$nyx-prefix}textarea.is-valid { border-color: var(--nyx-success); }
+  .#{$nyx-prefix}was-validated :is(.#{$nyx-prefix}input, .#{$nyx-prefix}select, .#{$nyx-prefix}textarea):invalid { border-color: var(--nyx-danger); }
+  .#{$nyx-prefix}was-validated :is(.#{$nyx-prefix}input, .#{$nyx-prefix}select, .#{$nyx-prefix}textarea):valid { border-color: var(--nyx-success); }
+  .#{$nyx-prefix}invalid-feedback, .#{$nyx-prefix}valid-feedback { display: none; margin-block-start: .25rem; font-size: var(--nyx-fs-xs); }
+  .#{$nyx-prefix}invalid-feedback { color: var(--nyx-danger); }
+  .#{$nyx-prefix}valid-feedback { color: var(--nyx-success); }
+  .#{$nyx-prefix}is-invalid ~ .#{$nyx-prefix}invalid-feedback { display: block; }
+  .#{$nyx-prefix}is-valid ~ .#{$nyx-prefix}valid-feedback { display: block; }
+  .#{$nyx-prefix}was-validated :is(.#{$nyx-prefix}input, .#{$nyx-prefix}select, .#{$nyx-prefix}textarea):invalid ~ .#{$nyx-prefix}invalid-feedback { display: block; }
+  .#{$nyx-prefix}was-validated :is(.#{$nyx-prefix}input, .#{$nyx-prefix}select, .#{$nyx-prefix}textarea):valid ~ .#{$nyx-prefix}valid-feedback { display: block; }
+}

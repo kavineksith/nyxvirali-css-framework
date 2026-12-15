@@ -1,0 +1,7 @@
+{
+  "name": "nyxvirali-css-framework-plugin-template",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Starter contract for a Nyxvirali Sass plugin.",
+  "sass": "scss/_index.scss"
+}

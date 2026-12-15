@@ -1,0 +1,15 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}toast-region { position: fixed; inset-block-start: 1rem; inset-inline-end: 1rem; z-index: var(--nyx-z-toast); display: grid; gap: .5rem; width: min(24rem, calc(100vw - 2rem)); pointer-events: none; }
+  .#{$nyx-prefix}toast { display: flex; align-items: flex-start; gap: .75rem; padding: .875rem 1rem; color: var(--nyx-text); background: var(--nyx-surface-overlay); border: 0.0625rem solid var(--nyx-border); border-radius: var(--nyx-radius-lg); box-shadow: var(--nyx-shadow-lg); pointer-events: auto; animation: nyx-toast-in var(--nyx-duration) var(--nyx-ease); }
+  .#{$nyx-prefix}toast__body { flex: 1; font-size: var(--nyx-fs-sm); }
+  .#{$nyx-prefix}toast__close { padding: .1rem .25rem; color: var(--nyx-text-muted); background: transparent; border: 0; }
+  // Variants line up with the `variant` option of the `toast()` JS helper.
+  .#{$nyx-prefix}toast--success { border-inline-start: 0.1875rem solid var(--nyx-success); }
+  .#{$nyx-prefix}toast--warning { border-inline-start: 0.1875rem solid var(--nyx-warning); }
+  .#{$nyx-prefix}toast--danger { border-inline-start: 0.1875rem solid var(--nyx-danger); }
+  .#{$nyx-prefix}toast--info { border-inline-start: 0.1875rem solid var(--nyx-info); }
+  @keyframes nyx-toast-in { from { opacity: 0; transform: translateY(-.35rem); } to { opacity: 1; transform: none; } }
+  @include nyx-motion-reduce { .#{$nyx-prefix}toast { animation: none; } }
+}

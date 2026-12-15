@@ -1,0 +1,26 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.base {
+  .#{$nyx-prefix}visually-hidden, .#{$nyx-prefix}sr-only { @include nyx-visually-hidden; }
+  .#{$nyx-prefix}skip-link {
+    position: absolute; inset-block-start: -10rem; inset-inline-start: .5rem; z-index: 9999;
+    padding: .75rem 1rem; color: var(--nyx-text); background: var(--nyx-surface-raised);
+    border: 0.0625rem solid var(--nyx-border); border-radius: var(--nyx-radius-md);
+    &:focus-visible { inset-block-start: .5rem; }
+  }
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 0.125rem solid var(--nyx-focus); outline-offset: 0.125rem; }
+  @media (pointer: coarse) {
+    // Enforce comfortable touch targets for height-flexible controls.
+    // Checkboxes and radios are deliberately excluded: forcing 44px boxes on
+    // every input breaks dense layouts — pair them with a clickable label
+    // (the default `.nyx-form-group` markup) for the full hit area instead.
+    :where(button, [role="button"], a[href], summary, select) { min-height: #{$nyx-touch-target}; min-width: #{$nyx-touch-target}; }
+  }
+  @media (forced-colors: active) { :where(button, input, select, textarea, [role="button"]) { border: 1px solid ButtonText; } }
+  @media (prefers-contrast: more) { :root { --nyx-border: var(--nyx-border-strong); --nyx-text-subtle: var(--nyx-text-muted); } }
+  @media print {
+    .#{$nyx-prefix}no-print, nav, dialog { display: none !important; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; }
+    body { color: #000; background: #fff; }
+  }
+}

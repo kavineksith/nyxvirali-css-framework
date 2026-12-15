@@ -1,0 +1,27 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}nav { display: flex; flex-wrap: wrap; gap: .25rem; padding: 0; margin: 0; list-style: none; }
+  .#{$nyx-prefix}nav__item { display: inline-flex; }
+  .#{$nyx-prefix}nav__link { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.5rem; padding: .5rem .75rem; color: var(--nyx-text-muted); border-radius: var(--nyx-radius-md); font-size: var(--nyx-fs-sm); font-weight: 500; text-decoration: none; @include nyx-transition(background-color, color); @include nyx-focus-ring(); }
+  .#{$nyx-prefix}nav__link:hover { color: var(--nyx-text); background: var(--nyx-surface-sunken); }
+  // `aria-current` accepts several token values (`page`, `location`, `true`, …);
+  // match every state except an explicit "false".
+  .#{$nyx-prefix}nav__link.is-active,
+  .#{$nyx-prefix}nav__link[aria-current]:not([aria-current="false"]) { color: var(--nyx-primary); background: var(--nyx-primary-subtle); font-weight: 600; }
+  .#{$nyx-prefix}nav__link[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+  .#{$nyx-prefix}nav--pills .#{$nyx-prefix}nav__link { border-radius: var(--nyx-radius-full); }
+  .#{$nyx-prefix}nav--underline { gap: 0; border-block-end: 0.0625rem solid var(--nyx-border); }
+  .#{$nyx-prefix}nav--underline .#{$nyx-prefix}nav__link { margin-block-end: -0.0625rem; border-radius: 0; border-block-end: 0.125rem solid transparent; }
+  // Both active-state selectors (scrollspy sets `aria-current`, markup uses
+  // `is-active`) resolve to the underline treatment in this variant.
+  .#{$nyx-prefix}nav--underline :is(.#{$nyx-prefix}nav__link.is-active, .#{$nyx-prefix}nav__link[aria-current]:not([aria-current="false"])) { color: var(--nyx-primary); background: transparent; border-block-end-color: var(--nyx-primary); }
+  // Height-pinned links must re-assert the touch target on phones (see the
+  // button partial for the cascade rationale).
+  @media (pointer: coarse) {
+    .#{$nyx-prefix}nav__link { min-height: #{$nyx-touch-target}; }
+  }
+  .#{$nyx-prefix}nav--vertical { flex-direction: column; }
+  .#{$nyx-prefix}nav--vertical .#{$nyx-prefix}nav__link { width: 100%; }
+  .#{$nyx-prefix}nav--filled { padding: .25rem; background: var(--nyx-surface-sunken); border-radius: var(--nyx-radius-md); }
+}

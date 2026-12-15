@@ -1,0 +1,12 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}accordion { border: 0.0625rem solid var(--nyx-border); border-radius: var(--nyx-radius-lg); overflow: hidden; }
+  .#{$nyx-prefix}accordion details + details { border-block-start: 0.0625rem solid var(--nyx-border); }
+  .#{$nyx-prefix}accordion__trigger { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; padding: 1rem; color: var(--nyx-text); font-weight: 600; text-align: start; background: var(--nyx-surface-raised); border: 0; cursor: pointer; list-style: none; }
+  .#{$nyx-prefix}accordion__trigger::-webkit-details-marker { display: none; }
+  .#{$nyx-prefix}accordion__trigger::after { content: ""; width: .5rem; height: .5rem; border-inline-end: 0.125rem solid currentColor; border-block-end: 0.125rem solid currentColor; rotate: 45deg; transition: rotate var(--nyx-duration) var(--nyx-ease); }
+  @include nyx-motion-reduce { .#{$nyx-prefix}accordion__trigger::after { transition: none; } }
+  .#{$nyx-prefix}accordion details[open] > .#{$nyx-prefix}accordion__trigger::after { rotate: 225deg; }
+  .#{$nyx-prefix}accordion__panel { padding: 0 1rem 1rem; color: var(--nyx-text-muted); }
+}

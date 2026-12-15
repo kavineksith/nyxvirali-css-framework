@@ -1,0 +1,16 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}navbar { position: relative; display: flex; align-items: center; gap: 1rem; min-height: 4rem; padding: .75rem 1rem; background: var(--nyx-surface-raised); border-block-end: 0.0625rem solid var(--nyx-border); }
+  .#{$nyx-prefix}navbar--sticky { position: sticky; inset-block-start: 0; z-index: var(--nyx-z-sticky); }
+  .#{$nyx-prefix}navbar__brand { color: var(--nyx-text); font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .#{$nyx-prefix}navbar__toggle { display: none; margin-inline-start: auto; padding: .5rem; color: var(--nyx-text); background: transparent; border: 0.0625rem solid var(--nyx-border); border-radius: var(--nyx-radius-md); @include nyx-focus-ring(); }
+  .#{$nyx-prefix}navbar__menu { display: flex; align-items: center; gap: .5rem; margin-inline-start: auto; }
+  .#{$nyx-prefix}navbar__link { padding: .5rem .75rem; color: var(--nyx-text-muted); text-decoration: none; border-radius: var(--nyx-radius-md); &:hover, &[aria-current="page"] { color: var(--nyx-text); background: var(--nyx-surface-sunken); } }
+  @include nyx-media-down(md) {
+    .#{$nyx-prefix}navbar__toggle { display: inline-flex; }
+    .#{$nyx-prefix}navbar__menu { position: absolute; inset-inline: 0; inset-block-start: 100%; display: none; align-items: stretch; flex-direction: column; padding: .75rem 1rem; background: var(--nyx-surface-raised); border-block-end: 0.0625rem solid var(--nyx-border); box-shadow: var(--nyx-shadow-md); }
+    .#{$nyx-prefix}navbar__menu[data-open="true"] { display: flex; }
+    .#{$nyx-prefix}navbar__link { width: 100%; }
+  }
+}

@@ -1,0 +1,9 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}file { display: block; width: 100%; color: var(--nyx-text-muted); font-size: var(--nyx-fs-sm); cursor: pointer; }
+  .#{$nyx-prefix}file::file-selector-button { margin-inline-end: .75rem; padding: .5rem .75rem; color: var(--nyx-text); background: var(--nyx-surface-sunken); border: 0.0625rem solid var(--nyx-border-strong); border-radius: var(--nyx-control-radius); font: inherit; font-weight: 600; cursor: pointer; }
+  .#{$nyx-prefix}file::file-selector-button:hover { background: var(--nyx-border); }
+  .#{$nyx-prefix}file:focus-visible { outline: 0.125rem solid var(--nyx-focus); outline-offset: 0.125rem; }
+  .#{$nyx-prefix}file:disabled { opacity: .5; cursor: not-allowed; }
+}

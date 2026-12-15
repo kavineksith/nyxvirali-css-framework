@@ -1,0 +1,40 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}btn {
+    // Local height token: size modifiers retarget it so derived dimensions
+    // (icon squares) always track the chosen control size.
+    --_btn-h: var(--nyx-control-height);
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: var(--_btn-h); padding: .5rem 1rem;
+    color: var(--nyx-primary-contrast); background: var(--nyx-primary);
+    border: 0.0625rem solid var(--nyx-primary); border-radius: var(--nyx-control-radius);
+    font-size: var(--nyx-fs-sm); font-weight: 600; line-height: 1.2;
+    text-decoration: none; white-space: nowrap; cursor: pointer;
+    @include nyx-transition(background-color, border-color, color, box-shadow, transform);
+    @include nyx-focus-ring();
+    &:hover { background: var(--nyx-primary-hover); border-color: var(--nyx-primary-hover); }
+    &:active { transform: translateY(0.0625rem); }
+    &:disabled, &[aria-disabled="true"] { opacity: .55; cursor: not-allowed; pointer-events: none; }
+    &--secondary { color: var(--nyx-text); background: var(--nyx-surface-raised); border-color: var(--nyx-border-strong); &:hover { background: var(--nyx-surface-sunken); border-color: var(--nyx-text-subtle); } }
+    &--success { color: var(--nyx-text-inverted); background: var(--nyx-success); border-color: var(--nyx-success); &:hover { background: color-mix(in srgb, var(--nyx-success) 85%, var(--nyx-text)); border-color: color-mix(in srgb, var(--nyx-success) 85%, var(--nyx-text)); } }
+    &--danger { color: var(--nyx-text-inverted); background: var(--nyx-danger); border-color: var(--nyx-danger); &:hover { background: color-mix(in srgb, var(--nyx-danger) 85%, var(--nyx-text)); border-color: color-mix(in srgb, var(--nyx-danger) 85%, var(--nyx-text)); } }
+    &--ghost { color: var(--nyx-primary); background: transparent; border-color: transparent; &:hover { background: var(--nyx-primary-subtle); } }
+    &--outline { color: var(--nyx-primary); background: transparent; border-color: var(--nyx-primary); &:hover { color: var(--nyx-primary-contrast); background: var(--nyx-primary); } }
+    &--sm { --_btn-h: 2rem; padding: .375rem .625rem; font-size: var(--nyx-fs-xs); }
+    &--lg { --_btn-h: 3rem; padding: .75rem 1.5rem; font-size: var(--nyx-fs-base); }
+    &--block { display: flex; width: 100%; }
+    // Square icon button: tracks the active control height so `--sm`/`--lg`
+    // combinations stay perfectly square at every size.
+    &--icon { padding-inline: 0; inline-size: var(--_btn-h); min-inline-size: var(--_btn-h); }
+  }
+  // The base-layer touch rule uses `:where()` (zero specificity) and lives in
+  // an earlier cascade layer, so this component's own `min-height` always
+  // wins — height-pinned controls must re-assert the touch target themselves.
+  @media (pointer: coarse) {
+    .#{$nyx-prefix}btn { min-height: #{$nyx-touch-target}; min-width: #{$nyx-touch-target}; }
+    // Icon variants pin min-inline-size themselves; re-assert here (later in
+    // source order, same specificity) so icon buttons stay SQUARE at 44px.
+    .#{$nyx-prefix}btn--icon { min-inline-size: #{$nyx-touch-target}; }
+  }
+}

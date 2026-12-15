@@ -1,0 +1,8 @@
+// On-demand utility entry. Components and base styles remain available;
+// utility classes are limited to tokens collected by scripts/jit-scan.mjs.
+@use "jit-keep" as keep;
+@use "utilities/api" with (
+  $nyx-jit-enabled: true,
+  $nyx-jit-keep: keep.$nyx-jit-keep
+);
+@use "nyxvirali";

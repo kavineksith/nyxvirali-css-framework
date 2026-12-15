@@ -1,0 +1,6 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}placeholder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: var(--nyx-gutter); }
+  .#{$nyx-prefix}placeholder-ratio { aspect-ratio: var(--nyx-placeholder-ratio, 16 / 9); }
+}

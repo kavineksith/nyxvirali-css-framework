@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nyxvirali CSS — Component Demo</title>
+  <meta name="description" content="Live, interactive demo of every Nyxvirali CSS component. Open directly from file:// — no server required.">
+  <link rel="stylesheet" href="../dist/nyxvirali.min.css">
+  <!--
+    Demo-only styles for section gutters and the sticky nav. Every component
+    visual comes from the framework's compiled CSS (../dist/nyxvirali.min.css);
+    nothing here overrides component styling.
+  -->
+  <style>
+    .demo-section { padding-block: clamp(2rem, 5vw, 3.5rem); border-block-end: 1px solid var(--nyx-border); }
+    .demo-section > h2 { scroll-margin-block-start: 6rem; }
+    .demo-sub { color: var(--nyx-text-muted); margin-block-end: 1.5rem; max-width: 65ch; }
+    /* Inline <code> in prose can contain long unbreakable tokens; let them
+       wrap so they never cause horizontal page overflow on narrow viewports. */
+    p code, li code { overflow-wrap: anywhere; word-break: break-word; }
+    .demo-cluster { display: flex; flex-wrap: wrap; gap: clamp(.5rem, 2vw, 1rem); align-items: center; }
+    .demo-block { padding: 1rem; border: 1px dashed var(--nyx-border); border-radius: var(--nyx-radius-md); margin-block-end: 1rem; }
+    .demo-label { display: block; font-size: var(--nyx-fs-xs); font-weight: 600; color: var(--nyx-text-subtle); text-transform: uppercase; letter-spacing: .05em; margin-block-end: .5rem; }
+    .demo-topnav { position: sticky; inset-block-start: 0; z-index: var(--nyx-z-sticky); background: color-mix(in srgb, var(--nyx-surface-raised) 92%, transparent); backdrop-filter: blur(8px); border-block-end: 1px solid var(--nyx-border); }
+    .demo-topnav__inner { display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; padding-block: .5rem; overflow-x: auto; }
+    .demo-topnav a { padding: .375rem .625rem; border-radius: var(--nyx-radius-sm); color: var(--nyx-text-muted); text-decoration: none; font-size: var(--nyx-fs-sm); white-space: nowrap; }
+    .demo-topnav a:hover, .demo-topnav a[aria-current="location"] { color: var(--nyx-primary); background: var(--nyx-primary-subtle); }
+    .demo-hero { padding-block: clamp(3rem, 8vw, 5rem); background: linear-gradient(135deg, var(--nyx-primary-subtle), transparent); border-block-end: 1px solid var(--nyx-border); }
+    .demo-controls { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; padding: 1rem; background: var(--nyx-surface-sunken); border-radius: var(--nyx-radius-lg); margin-block-end: 1.5rem; }
+    .demo-controls label { display: inline-flex; align-items: center; gap: .5rem; font-size: var(--nyx-fs-sm); font-weight: 600; }
+    .demo-swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: .5rem; }
+    .demo-swatch { padding: 1rem; border-radius: var(--nyx-radius-md); color: #fff; font-weight: 600; font-size: var(--nyx-fs-xs); }
+    .carousel-slide-stub { display: grid; place-items: center; min-height: 12rem; background: var(--nyx-surface-sunken); border-radius: var(--nyx-radius-md); font-weight: 600; color: var(--nyx-text-muted); }
+    [data-color-swatch] { padding: 1rem; border-radius: var(--nyx-radius-md); color: #fff; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <!-- Skip link: first focusable element -->
+  <a class="nyx-skip-link" href="#main">Skip to main content</a>
+
+  <!-- Color-mode live region + toast region (wired by the JS runtime) -->
+  <div data-nyxvirali-live-region aria-live="polite" aria-atomic="true" class="nyx-visually-hidden"></div>
+  <div data-nyxvirali-toast-region></div>
+
+  <header class="demo-topnav">
+    <div class="nyx-container demo-topnav__inner">
+      <strong class="nyx-navbar__brand" style="margin-inline-end: auto;">Nyxvirali CSS <span class="nyx-badge nyx-badge--primary">v1.0.2</span></strong>
+      <a href="#typography">Typography</a>
+      <a href="#buttons">Buttons</a>
+      <a href="#btn-group">Btn-group</a>
+      <a href="#accordion">Accordion</a>
+      <a href="#alert">Alert</a>
+      <a href="#avatar">Avatar</a>
+      <a href="#badge">Badge</a>
+      <a href="#breadcrumb">Breadcrumb</a>
+      <a href="#card">Card</a>
+      <a href="#carousel">Carousel</a>
+      <a href="#chip">Chip</a>
+      <a href="#close">Close</a>
+      <a href="#color-mode">Color-mode</a>
+      <a href="#combobox">Combobox</a>
+      <a href="#datepicker">Datepicker</a>
+      <a href="#dropdown">Dropdown</a>
+      <a href="#floating">Floating</a>
+      <a href="#form">Form</a>
+      <a href="#list">List</a>
+      <a href="#modal">Modal</a>
+      <a href="#nav">Nav</a>
+      <a href="#navbar">Navbar</a>
+      <a href="#offcanvas">Offcanvas</a>
+      <a href="#pagination">Pagination</a>
+      <a href="#placeholder">Placeholder</a>
+      <a href="#popover">Popover</a>
+      <a href="#progress">Progress</a>
+      <a href="#skeleton">Skeleton</a>
+      <a href="#table">Table</a>
+      <a href="#tabs">Tabs</a>
+      <a href="#toast">Toast</a>
+      <a href="#tooltip">Tooltip</a>
+      <a href="#tree">Tree</a>
+    </div>
+  </header>
+
+  <section class="demo-hero">
+    <div class="nyx-container">
+      <p class="nyx-badge nyx-badge--primary" style="margin-block-end: 1rem;">Sass-first · WCAG 2.2 AA · zero runtime deps</p>
+      <h1 class="nyx-fs-5xl" style="margin-block-end: .5rem;">Nyxvirali CSS</h1>
+      <p class="nyx-fs-lg" style="color: var(--nyx-text-muted); max-width: 60ch; margin-block-end: 1.5rem;">
+        A live, interactive tour of every component. Open this file directly from
+        <code>file://</code> — no server required. All styling comes from
+        <code>../dist/nyxvirali.min.css</code>; all interactivity from
+        <code>../js/nyxvirali.js</code>.
+      </p>
+
+      <!-- Demo controls (NOT part of the framework — these drive the page itself) -->
+      <div class="demo-controls">
+        <label>
+          <span>Root font size:</span>
+          <input type="range" id="font-size-range" min="12" max="32" step="1" value="16" aria-describedby="font-size-hint" style="width: 12rem;">
+          <output id="font-size-out" for="font-size-range">16px</output>
+        </label>
+        <span id="font-size-hint" class="nyx-hint">Demo control — sets <code>document.documentElement.style.fontSize</code> to prove the framework scales with the user's font preference.</span>
+        <button class="nyx-btn nyx-btn--secondary nyx-btn--sm" id="rtl-toggle" aria-pressed="false">Toggle RTL</button>
+        <button class="nyx-btn nyx-btn--secondary nyx-btn--sm" id="reduce-motion-toggle" aria-pressed="false">Simulate reduced motion</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="main" class="nyx-container">
+
+    <!-- ===================== TYPOGRAPHY ===================== -->
+    <section class="demo-section" id="typography">
+      <h2 class="nyx-fs-3xl">Typography</h2>
+      <p class="demo-sub">Fluid <code>clamp()</code> scale. Drag the root-font-size slider above to watch every heading, the body text and the spacing all scale proportionally — the layout never breaks.</p>
+      <div class="nyx-flow">
+        <h1 class="nyx-h1">Display heading 1</h1>
+        <h2 class="nyx-h2">Heading 2</h2>
+        <h3 class="nyx-h3">Heading 3</h3>
+        <h4 class="nyx-h4">Heading 4</h4>
+        <h5 class="nyx-h5">Heading 5</h5>
+        <h6 class="nyx-h6">Heading 6</h6>
+        <p>Body paragraph at the base font size. Nyxvirali CSS never overrides the user's <code>font-size</code> preference: <code>:root</code> is <code>100%</code>, spacing is in <code>rem</code>, and breakpoints are in <code>em</code>.</p>
+        <p><small>Small text uses the <code>xs</code> token.</small> Inline <code>code</code>, <kbd>kbd</kbd>, <samp>samp</samp>. <mark>Highlighted mark.</mark></p>
+        <blockquote>A blockquote with a logical-property inline border.</blockquote>
+        <hr>
+        <pre><code>$nyx-font-sizes: ("lg": clamp(1.0625rem, 1.0240rem + 0.1923vw, 1.125rem));</code></pre>
+      </div>
+      <p class="demo-label" style="margin-block-start: 1.5rem;">Font-size utility classes</p>
+      <div class="demo-cluster">
+        <span class="nyx-fs-xs">fs-xs</span>
+        <span class="nyx-fs-sm">fs-sm</span>
+        <span class="nyx-fs-base">fs-base</span>
+        <span class="nyx-fs-lg">fs-lg</span>
+        <span class="nyx-fs-xl">fs-xl</span>
+        <span class="nyx-fs-2xl">fs-2xl</span>
+        <span class="nyx-fs-3xl">fs-3xl</span>
+        <span class="nyx-fs-4xl">fs-4xl</span>
+      </div>
+    </section>
+
+    <!-- ===================== BUTTONS ===================== -->
+    <section class="demo-section" id="buttons">
+      <h2 class="nyx-fs-3xl">Button</h2>
+      <p class="demo-sub">Variants, sizes, block and icon buttons. Touch targets scale to ≥ 2.75rem on coarse pointers.</p>
+
+      <p class="demo-label">Variants</p>
+      <div class="demo-cluster">
+        <button class="nyx-btn">Primary</button>
+        <button class="nyx-btn nyx-btn--secondary">Secondary</button>
+        <button class="nyx-btn nyx-btn--success">Success</button>
+        <button class="nyx-btn nyx-btn--danger">Danger</button>
+        <button class="nyx-btn nyx-btn--ghost">Ghost</button>
+        <button class="nyx-btn nyx-btn--outline">Outline</button>
+        <button class="nyx-btn" disabled>Disabled</button>
+      </div>
+
+      <p class="demo-label">Sizes</p>
+      <div class="demo-cluster">
+        <button class="nyx-btn nyx-btn--sm">Small</button>
+        <button class="nyx-btn">Default</button>
+        <button class="nyx-btn nyx-btn--lg">Large</button>
+      </div>
+
+      <p class="demo-label">Icon buttons (with aria-label)</p>
+      <div class="demo-cluster">
+        <button class="nyx-btn nyx-btn--icon nyx-btn--secondary" aria-label="Search">🔍</button>
+        <button class="nyx-btn nyx-btn--icon nyx-btn--secondary" aria-label="Settings">⚙</button>
+        <button class="nyx-btn nyx-btn--icon nyx-btn--sm" aria-label="Close">✕</button>
+        <button class="nyx-btn nyx-btn--icon nyx-btn--lg" aria-label="Add">＋</button>
+      </div>
+
+      <p class="demo-label">Block button</p>
+      <button class="nyx-btn nyx-btn--block nyx-btn--secondary">Full-width block button</button>
+    </section>
+
+    <!-- ===================== BTN-GROUP ===================== -->
+    <section class="demo-section" id="btn-group">
+      <h2 class="nyx-fs-3xl">Button group</h2>
+      <p class="demo-sub">Horizontal and vertical groups with size modifiers.</p>
+      <p class="demo-label">Horizontal</p>
+      <div class="nyx-btn-group" role="group" aria-label="Alignment">
+        <button class="nyx-btn nyx-btn--secondary" aria-pressed="true">Left</button>
+        <button class="nyx-btn nyx-btn--secondary">Center</button>
+        <button class="nyx-btn nyx-btn--secondary">Right</button>
+      </div>
+      <p class="demo-label">Sizes</p>
+      <div class="demo-cluster">
+        <div class="nyx-btn-group nyx-btn-group--sm" role="group" aria-label="Small group">
+          <button class="nyx-btn nyx-btn--secondary">A</button>
+          <button class="nyx-btn nyx-btn--secondary">B</button>
+          <button class="nyx-btn nyx-btn--secondary">C</button>
+        </div>
+        <div class="nyx-btn-group nyx-btn-group--lg" role="group" aria-label="Large group">
+          <button class="nyx-btn nyx-btn--secondary">A</button>
+          <button class="nyx-btn nyx-btn--secondary">B</button>
+        </div>
+      </div>
+      <p class="demo-label">Vertical</p>
+      <div class="nyx-btn-group nyx-btn-group--vertical" role="group" aria-label="Vertical" style="width: 10rem;">
+        <button class="nyx-btn nyx-btn--secondary">First</button>
+        <button class="nyx-btn nyx-btn--secondary">Second</button>
+        <button class="nyx-btn nyx-btn--secondary">Third</button>
+      </div>
+    </section>
+
+    <!-- ===================== ACCORDION ===================== -->
+    <section class="demo-section" id="accordion">
+      <h2 class="nyx-fs-3xl">Accordion</h2>
+      <p class="demo-sub">Native <code>&lt;details&gt;</code> elements, single-open behaviour wired by <code>data-nyxvirali-accordion</code>.</p>
+      <div class="nyx-accordion" data-nyxvirali-accordion>
+        <details>
+          <summary class="nyx-accordion__trigger">What is Nyxvirali CSS?</summary>
+          <div class="nyx-accordion__panel">A Sass-first, accessibility-first CSS/JS UI framework distributed as a self-contained archive.</div>
+        </details>
+        <details open>
+          <summary class="nyx-accordion__trigger">Is it accessible?</summary>
+          <div class="nyx-accordion__panel">Yes — WCAG 2.2 AA target, keyboard operable, reduced-motion and forced-colors honored.</div>
+        </details>
+        <details>
+          <summary class="nyx-accordion__trigger">Does it collect data?</summary>
+          <div class="nyx-accordion__panel">No. Zero runtime network requests, zero analytics. See <a href="../PRIVACY.md">PRIVACY.md</a>.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== ALERT ===================== -->
+    <section class="demo-section" id="alert">
+      <h2 class="nyx-fs-3xl">Alert</h2>
+      <p class="demo-sub">Contextual feedback with optional dismiss button (<code>data-nyxvirali-dismiss</code>).</p>
+      <div class="nyx-flow">
+        <div class="nyx-alert" role="alert">
+          <div class="nyx-alert__body"><strong>Heads up.</strong> This is a neutral alert.</div>
+          <button class="nyx-alert__close" aria-label="Dismiss alert" data-nyxvirali-dismiss>×</button>
+        </div>
+        <div class="nyx-alert nyx-alert--success" role="status">
+          <div class="nyx-alert__body"><strong>Success.</strong> Your changes were saved.</div>
+          <button class="nyx-alert__close" aria-label="Dismiss" data-nyxvirali-dismiss>×</button>
+        </div>
+        <div class="nyx-alert nyx-alert--warning" role="alert">
+          <div class="nyx-alert__body"><strong>Warning.</strong> Your subscription expires soon.</div>
+        </div>
+        <div class="nyx-alert nyx-alert--danger" role="alert">
+          <div class="nyx-alert__body"><strong>Error.</strong> Could not complete the action.</div>
+        </div>
+        <div class="nyx-alert nyx-alert--info" role="status">
+          <div class="nyx-alert__body"><strong>Info.</strong> A new version is available.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== AVATAR ===================== -->
+    <section class="demo-section" id="avatar">
+      <h2 class="nyx-fs-3xl">Avatar</h2>
+      <p class="demo-sub">Image, initials, sizes, square, status dot and grouped avatars.</p>
+      <p class="demo-label">Sizes &amp; shapes</p>
+      <div class="demo-cluster">
+        <span class="nyx-avatar nyx-avatar--sm">AB</span>
+        <span class="nyx-avatar">CD</span>
+        <span class="nyx-avatar nyx-avatar--lg">EF</span>
+        <span class="nyx-avatar nyx-avatar--xl">GH</span>
+        <span class="nyx-avatar nyx-avatar--square">SQ</span>
+        <span class="nyx-avatar">has status<span class="nyx-avatar__status" aria-label="online"></span></span>
+      </div>
+      <p class="demo-label">Group</p>
+      <div class="nyx-avatar-group">
+        <span class="nyx-avatar">A</span>
+        <span class="nyx-avatar">B</span>
+        <span class="nyx-avatar">C</span>
+        <span class="nyx-avatar">+4</span>
+      </div>
+    </section>
+
+    <!-- ===================== BADGE ===================== -->
+    <section class="demo-section" id="badge">
+      <h2 class="nyx-fs-3xl">Badge</h2>
+      <p class="demo-sub">Inline status labels.</p>
+      <div class="demo-cluster">
+        <span class="nyx-badge">Default</span>
+        <span class="nyx-badge nyx-badge--primary">Primary</span>
+        <span class="nyx-badge nyx-badge--success">Success</span>
+        <span class="nyx-badge nyx-badge--warning">Warning</span>
+        <span class="nyx-badge nyx-badge--danger">Danger</span>
+        <span class="nyx-badge nyx-badge--info">Info</span>
+        <span class="nyx-badge nyx-badge--outline">Outline</span>
+      </div>
+    </section>
+
+    <!-- ===================== BREADCRUMB ===================== -->
+    <section class="demo-section" id="breadcrumb">
+      <h2 class="nyx-fs-3xl">Breadcrumb</h2>
+      <p class="demo-sub">Logical-property separators flip with <code>dir</code>.</p>
+      <nav aria-label="Breadcrumb">
+        <ol class="nyx-breadcrumb">
+          <li class="nyx-breadcrumb__item"><a class="nyx-breadcrumb__link" href="#typography">Home</a></li>
+          <li class="nyx-breadcrumb__item"><a class="nyx-breadcrumb__link" href="#nav">Section</a></li>
+          <li class="nyx-breadcrumb__item"><a class="nyx-breadcrumb__link" href="#">Category</a></li>
+          <li class="nyx-breadcrumb__item" aria-current="page">Current page</li>
+        </ol>
+      </nav>
+    </section>
+
+    <!-- ===================== CARD ===================== -->
+    <section class="demo-section" id="card">
+      <h2 class="nyx-fs-3xl">Card</h2>
+      <p class="demo-sub">Surface with header, body, footer; hoverable variant.</p>
+      <div class="nyx-row nyx-row--auto">
+        <div class="nyx-card">
+          <div class="nyx-card__header"><h3 class="nyx-card__title">Card title</h3></div>
+          <div class="nyx-card__body"><p class="nyx-card__text">Some quick example text describing the card content.</p></div>
+          <div class="nyx-card__footer"><button class="nyx-btn nyx-btn--sm nyx-btn--secondary">Action</button></div>
+        </div>
+        <div class="nyx-card nyx-card--hoverable">
+          <div class="nyx-card__body">
+            <h3 class="nyx-card__title">Hoverable card</h3>
+            <p class="nyx-card__text">Hover me — the lift uses a pixel transform by design.</p>
+          </div>
+        </div>
+        <div class="nyx-card">
+          <div class="nyx-card__body">
+            <h3 class="nyx-card__title">With image</h3>
+            <img src="https://placehold.co/320x120" alt="Placeholder" style="margin-block-end: .75rem; border-radius: var(--nyx-radius-md);">
+            <p class="nyx-card__text">Card with a media element.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CAROUSEL ===================== -->
+    <section class="demo-section" id="carousel">
+      <h2 class="nyx-fs-3xl">Carousel</h2>
+      <p class="demo-sub">Scroll-snap track with prev/next controls and dots. Keyboard: focus the track and use the controls.</p>
+      <div class="nyx-carousel" data-nyxvirali-carousel>
+        <button class="nyx-carousel__control nyx-carousel__control--prev" data-nyxvirali-carousel-prev aria-label="Previous slide">‹</button>
+        <button class="nyx-carousel__control nyx-carousel__control--next" data-nyxvirali-carousel-next aria-label="Next slide">›</button>
+        <div class="nyx-carousel__track" data-nyxvirali-carousel-track>
+          <div class="nyx-carousel__slide" data-nyxvirali-carousel-slide><div class="carousel-slide-stub">Slide 1</div></div>
+          <div class="nyx-carousel__slide" data-nyxvirali-carousel-slide><div class="carousel-slide-stub">Slide 2</div></div>
+          <div class="nyx-carousel__slide" data-nyxvirali-carousel-slide><div class="carousel-slide-stub">Slide 3</div></div>
+          <div class="nyx-carousel__slide" data-nyxvirali-carousel-slide><div class="carousel-slide-stub">Slide 4</div></div>
+        </div>
+        <div class="nyx-carousel__dots" data-nyxvirali-carousel-dots>
+          <button class="nyx-carousel__dot" data-nyxvirali-carousel-dot aria-label="Go to slide 1"></button>
+          <button class="nyx-carousel__dot" data-nyxvirali-carousel-dot aria-label="Go to slide 2"></button>
+          <button class="nyx-carousel__dot" data-nyxvirali-carousel-dot aria-label="Go to slide 3"></button>
+          <button class="nyx-carousel__dot" data-nyxvirali-carousel-dot aria-label="Go to slide 4"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CHIP ===================== -->
+    <section class="demo-section" id="chip">
+      <h2 class="nyx-fs-3xl">Chip</h2>
+      <p class="demo-sub">Compact tag with optional remove control.</p>
+      <div class="demo-cluster">
+        <span class="nyx-chip">Default</span>
+        <span class="nyx-chip nyx-chip--primary">Primary</span>
+        <span class="nyx-chip nyx-chip--success">Success</span>
+        <span class="nyx-chip nyx-chip--danger">Danger</span>
+        <span class="nyx-chip nyx-chip--outline">Outline</span>
+        <span class="nyx-chip">Removable
+          <button class="nyx-chip__remove" aria-label="Remove chip">×</button>
+        </span>
+      </div>
+    </section>
+
+    <!-- ===================== CLOSE ===================== -->
+    <section class="demo-section" id="close">
+      <h2 class="nyx-fs-3xl">Close</h2>
+      <p class="demo-sub">Generic dismiss button in three sizes.</p>
+      <div class="demo-cluster">
+        <button class="nyx-close nyx-close--sm" aria-label="Close small"></button>
+        <button class="nyx-close" aria-label="Close"></button>
+        <button class="nyx-close nyx-close--lg" aria-label="Close large"></button>
+        <button class="nyx-close nyx-close--white" aria-label="Close on dark" style="background: var(--nyx-text);"></button>
+      </div>
+    </section>
+
+    <!-- ===================== COLOR-MODE ===================== -->
+    <section class="demo-section" id="color-mode">
+      <h2 class="nyx-fs-3xl">Color mode</h2>
+      <p class="demo-sub">Light / dark / system switcher. The preference is stored in <code>localStorage</code> under the <code>nyxvirali-theme</code> key — local only, never transmitted.</p>
+      <div class="nyx-color-mode" data-nyxvirali-color-mode role="group" aria-label="Color mode">
+        <button class="nyx-color-mode__btn" data-nyxvirali-theme="light" aria-label="Light theme" aria-pressed="false">☀</button>
+        <button class="nyx-color-mode__btn" data-nyxvirali-theme="system" aria-label="System theme" aria-pressed="true">🌓</button>
+        <button class="nyx-color-mode__btn" data-nyxvirali-theme="dark" aria-label="Dark theme" aria-pressed="false">☾</button>
+      </div>
+    </section>
+
+    <!-- ===================== COMBOBOX ===================== -->
+    <section class="demo-section" id="combobox">
+      <h2 class="nyx-fs-3xl">Combobox</h2>
+      <p class="demo-sub">Filterable listbox. Type to filter; arrow keys to navigate; Enter to commit; Escape to close.</p>
+      <div class="nyx-combobox" data-nyxvirali-combobox style="max-width: 24rem;">
+        <input class="nyx-input" data-nyxvirali-combobox-input type="text" placeholder="Choose a framework…" autocomplete="off" aria-label="Framework">
+        <ul class="nyx-combobox__list" data-nyxvirali-combobox-list>
+          <li class="nyx-combobox__option" data-nyxvirali-combobox-option>Nyxvirali CSS</li>
+          <li class="nyx-combobox__option" data-nyxvirali-combobox-option>Bootstrap</li>
+          <li class="nyx-combobox__option" data-nyxvirali-combobox-option>Bulma</li>
+          <li class="nyx-combobox__option" data-nyxvirali-combobox-option>Foundation</li>
+          <li class="nyx-combobox__option" data-nyxvirali-combobox-option>Material Web</li>
+          <li class="nyx-combobox__option" data-nyxvirali-combobox-option>Pico CSS</li>
+          <li class="nyx-combobox__option" data-nyxvirali-combobox-option>Tailwind CSS</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== DATEPICKER ===================== -->
+    <section class="demo-section" id="datepicker">
+      <h2 class="nyx-fs-3xl">Datepicker</h2>
+      <p class="demo-sub">Styled native date input and a date range.</p>
+      <div class="nyx-row nyx-row--auto" style="max-width: 40rem;">
+        <div class="nyx-form-group">
+          <label class="nyx-label" for="dp-single">Date</label>
+          <input class="nyx-input nyx-datepicker" id="dp-single" type="date">
+        </div>
+        <div class="nyx-form-group">
+          <label class="nyx-label">Date range</label>
+          <div class="nyx-datepicker--range">
+            <input class="nyx-input nyx-datepicker" type="date" aria-label="Range start">
+            <input class="nyx-input nyx-datepicker" type="date" aria-label="Range end">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DROPDOWN ===================== -->
+    <section class="demo-section" id="dropdown">
+      <h2 class="nyx-fs-3xl">Dropdown</h2>
+      <p class="demo-sub">Click-triggered menu with collision-aware positioning.</p>
+      <div class="demo-cluster">
+        <div class="nyx-dropdown" data-nyxvirali-dropdown>
+          <button class="nyx-btn nyx-btn--secondary" data-nyxvirali-dropdown-trigger aria-haspopup="true" aria-expanded="false">Actions ▾</button>
+          <ul class="nyx-dropdown__menu" data-nyxvirali-dropdown-menu>
+            <li><button class="nyx-dropdown__item" data-nyxvirali-dropdown-close>Edit</button></li>
+            <li><button class="nyx-dropdown__item" data-nyxvirali-dropdown-close>Duplicate</button></li>
+            <li><button class="nyx-dropdown__item" data-nyxvirali-dropdown-close>Archive</button></li>
+            <li><hr class="nyx-dropdown__divider"></li>
+            <li><button class="nyx-dropdown__item nyx-dropdown__item--danger" data-nyxvirali-dropdown-close>Delete</button></li>
+          </ul>
+        </div>
+        <div class="nyx-dropdown" data-nyxvirali-dropdown>
+          <button class="nyx-btn nyx-btn--secondary" data-nyxvirali-dropdown-trigger aria-haspopup="true" aria-expanded="false">Align ▾</button>
+          <ul class="nyx-dropdown__menu" data-nyxvirali-dropdown-menu>
+            <li><button class="nyx-dropdown__item" data-nyxvirali-dropdown-close>Left</button></li>
+            <li><button class="nyx-dropdown__item" data-nyxvirali-dropdown-close>Center</button></li>
+            <li><button class="nyx-dropdown__item" data-nyxvirali-dropdown-close>Right</button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FLOATING ===================== -->
+    <section class="demo-section" id="floating">
+      <h2 class="nyx-fs-3xl">Floating label</h2>
+      <p class="demo-sub">Label floats up on focus or when the input has a value.</p>
+      <div class="nyx-floating" style="max-width: 24rem;">
+        <input class="nyx-input" id="float-input" type="text" placeholder=" ">
+        <label class="nyx-label" for="float-input">Floating email</label>
+      </div>
+      <div class="nyx-floating" style="max-width: 24rem; margin-block-start: 1rem;">
+        <textarea class="nyx-textarea" id="float-area" placeholder=" " rows="3"></textarea>
+        <label class="nyx-label" for="float-area">Floating textarea</label>
+      </div>
+    </section>
+
+    <!-- ===================== FORM ===================== -->
+    <section class="demo-section" id="form">
+      <h2 class="nyx-fs-3xl">Form controls</h2>
+      <p class="demo-sub">Inputs, selects, textarea, checkbox/radio, range, file, validation, hints and input groups.</p>
+
+      <div class="nyx-row nyx-row--auto">
+        <div class="nyx-form-group">
+          <label class="nyx-label" for="f-name">Full name</label>
+          <input class="nyx-input" id="f-name" type="text" placeholder="Ada Lovelace">
+          <span class="nyx-hint">As it should appear on the account.</span>
+        </div>
+        <div class="nyx-form-group">
+          <label class="nyx-label" for="f-email">Email</label>
+          <input class="nyx-input is-invalid" id="f-email" type="email" value="not-an-email" aria-describedby="f-email-err">
+          <span class="nyx-invalid-feedback" id="f-email-err">Enter a valid email address.</span>
+        </div>
+        <div class="nyx-form-group">
+          <label class="nyx-label" for="f-pass">Password</label>
+          <input class="nyx-input is-valid" id="f-pass" type="password" value="correct-horse-battery-staple">
+          <span class="nyx-valid-feedback">Strong password.</span>
+        </div>
+      </div>
+
+      <div class="nyx-row nyx-row--auto" style="margin-block-start: 1rem;">
+        <div class="nyx-form-group">
+          <label class="nyx-label" for="f-select">Select</label>
+          <select class="nyx-select" id="f-select">
+            <option>One</option><option>Two</option><option>Three</option>
+          </select>
+        </div>
+        <div class="nyx-form-group">
+          <label class="nyx-label" for="f-multi">Multi-select</label>
+          <select class="nyx-select" id="f-multi" multiple size="3">
+            <option>Red</option><option>Green</option><option>Blue</option><option>Yellow</option>
+          </select>
+        </div>
+        <div class="nyx-form-group">
+          <label class="nyx-label" for="f-area">Textarea</label>
+          <textarea class="nyx-textarea" id="f-area" rows="3" placeholder="Tell us about yourself…"></textarea>
+        </div>
+      </div>
+
+      <p class="demo-label" style="margin-block-start: 1rem;">Choice controls</p>
+      <div class="nyx-row nyx-row--auto">
+        <fieldset class="nyx-form-group" style="border:0;padding:0;">
+          <legend class="nyx-label">Checkboxes</legend>
+          <label class="nyx-cluster" style="gap:.5rem;"><input class="nyx-check" type="checkbox" checked> Subscribe to newsletter</label>
+          <label class="nyx-cluster" style="gap:.5rem;"><input class="nyx-check" type="checkbox"> Receive product updates</label>
+        </fieldset>
+        <fieldset class="nyx-form-group" style="border:0;padding:0;">
+          <legend class="nyx-label">Radios</legend>
+          <label class="nyx-cluster" style="gap:.5rem;"><input class="nyx-radio" type="radio" name="plan" checked> Free</label>
+          <label class="nyx-cluster" style="gap:.5rem;"><input class="nyx-radio" type="radio" name="plan"> Pro</label>
+          <label class="nyx-cluster" style="gap:.5rem;"><input class="nyx-radio" type="radio" name="plan"> Enterprise</label>
+        </fieldset>
+        <div class="nyx-form-group">
+          <label class="nyx-label" for="f-range">Range</label>
+          <input class="nyx-input" id="f-range" type="range" min="0" max="100" value="60">
+        </div>
+      </div>
+
+      <p class="demo-label" style="margin-block-start: 1rem;">File &amp; input group</p>
+      <div class="nyx-row nyx-row--auto">
+        <div class="nyx-form-group">
+          <label class="nyx-label" for="f-file">Upload</label>
+          <input class="nyx-file" id="f-file" type="file">
+        </div>
+        <div class="nyx-form-group">
+          <label class="nyx-label" for="f-amount">Amount</label>
+          <div class="nyx-input-group">
+            <span class="nyx-input-group__addon">$</span>
+            <input class="nyx-input" id="f-amount" type="number" placeholder="0.00">
+            <span class="nyx-input-group__addon">USD</span>
+          </div>
+        </div>
+        <div class="nyx-input-group nyx-input-group--sm">
+          <button class="nyx-btn nyx-btn--secondary">Go</button>
+          <input class="nyx-input" type="search" placeholder="Search…" aria-label="Search">
+        </div>
+      </div>
+
+      <p class="demo-label" style="margin-block-start: 1rem;">Input group sizes</p>
+      <div class="nyx-input-group nyx-input-group--lg">
+        <span class="nyx-input-group__addon">https://</span>
+        <input class="nyx-input" type="text" placeholder="example.com" aria-label="Domain">
+      </div>
+    </section>
+
+    <!-- ===================== LIST ===================== -->
+    <section class="demo-section" id="list">
+      <h2 class="nyx-fs-3xl">List</h2>
+      <p class="demo-sub">Stacked items with active/disabled/action variants.</p>
+      <div class="nyx-row nyx-row--auto">
+        <ul class="nyx-list">
+          <li class="nyx-list__item">First item</li>
+          <li class="nyx-list__item nyx-list__item--active">Active item</li>
+          <li class="nyx-list__item">Third item</li>
+          <li class="nyx-list__item nyx-list__item--disabled">Disabled item</li>
+        </ul>
+        <ul class="nyx-list nyx-list--action">
+          <li class="nyx-list__item"><button class="nyx-dropdown__item" style="width:100%;">Inbox</button></li>
+          <li class="nyx-list__item"><button class="nyx-dropdown__item" style="width:100%;">Starred</button></li>
+          <li class="nyx-list__item"><button class="nyx-dropdown__item" style="width:100%;">Sent</button></li>
+        </ul>
+        <ul class="nyx-list nyx-list--flush">
+          <li class="nyx-list__item">Flush (no border)</li>
+          <li class="nyx-list__item">Second</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== MODAL ===================== -->
+    <section class="demo-section" id="modal">
+      <h2 class="nyx-fs-3xl">Modal</h2>
+      <p class="demo-sub">Native <code>&lt;dialog&gt;</code> with focus trap and restore. Triggered by <code>data-nyxvirali-modal-open</code>.</p>
+      <div class="demo-cluster">
+        <button class="nyx-btn" data-nyxvirali-modal-open="demo-modal">Open modal</button>
+        <button class="nyx-btn nyx-btn--secondary" data-nyxvirali-modal-open="demo-modal-sm">Small modal</button>
+        <button class="nyx-btn nyx-btn--secondary" data-nyxvirali-modal-open="demo-modal-lg">Large modal</button>
+      </div>
+
+      <dialog class="nyx-modal" id="demo-modal" aria-labelledby="demo-modal-title">
+        <header class="nyx-modal__header">
+          <h3 class="nyx-modal__title" id="demo-modal-title">Confirm action</h3>
+          <button class="nyx-modal__close" aria-label="Close modal" data-nyxvirali-modal-close></button>
+        </header>
+        <div class="nyx-modal__body">
+          <p>Are you sure you want to proceed? This action cannot be undone.</p>
+        </div>
+        <footer class="nyx-modal__footer">
+          <button class="nyx-btn nyx-btn--secondary" data-nyxvirali-modal-close>Cancel</button>
+          <button class="nyx-btn" data-nyxvirali-modal-close data-return-value="confirm">Confirm</button>
+        </footer>
+      </dialog>
+
+      <dialog class="nyx-modal nyx-modal--sm" id="demo-modal-sm" aria-labelledby="demo-modal-sm-title">
+        <header class="nyx-modal__header"><h3 class="nyx-modal__title" id="demo-modal-sm-title">Small</h3><button class="nyx-modal__close" aria-label="Close" data-nyxvirali-modal-close></button></header>
+        <div class="nyx-modal__body"><p>A compact dialog.</p></div>
+      </dialog>
+
+      <dialog class="nyx-modal nyx-modal--lg" id="demo-modal-lg" aria-labelledby="demo-modal-lg-title">
+        <header class="nyx-modal__header"><h3 class="nyx-modal__title" id="demo-modal-lg-title">Large</h3><button class="nyx-modal__close" aria-label="Close" data-nyxvirali-modal-close></button></header>
+        <div class="nyx-modal__body"><p>A wide dialog for richer content.</p></div>
+        <footer class="nyx-modal__footer"><button class="nyx-btn nyx-btn--secondary" data-nyxvirali-modal-close>Close</button></footer>
+      </dialog>
+    </section>
+
+    <!-- ===================== NAV ===================== -->
+    <section class="demo-section" id="nav">
+      <h2 class="nyx-fs-3xl">Nav</h2>
+      <p class="demo-sub">Default, pills, underline and vertical variants.</p>
+
+      <p class="demo-label">Default</p>
+      <ul class="nyx-nav">
+        <li class="nyx-nav__item"><a class="nyx-nav__link is-active" href="#" aria-current="page">Active</a></li>
+        <li class="nyx-nav__item"><a class="nyx-nav__link" href="#">Link</a></li>
+        <li class="nyx-nav__item"><a class="nyx-nav__link" href="#">Link</a></li>
+        <li class="nyx-nav__item"><a class="nyx-nav__link" aria-disabled="true">Disabled</a></li>
+      </ul>
+
+      <p class="demo-label">Pills</p>
+      <ul class="nyx-nav nyx-nav--pills">
+        <li class="nyx-nav__item"><a class="nyx-nav__link is-active" href="#" aria-current="page">Home</a></li>
+        <li class="nyx-nav__item"><a class="nyx-nav__link" href="#">About</a></li>
+        <li class="nyx-nav__item"><a class="nyx-nav__link" href="#">Contact</a></li>
+      </ul>
+
+      <p class="demo-label">Underline</p>
+      <ul class="nyx-nav nyx-nav--underline">
+        <li class="nyx-nav__item"><a class="nyx-nav__link is-active" href="#" aria-current="page">Overview</a></li>
+        <li class="nyx-nav__item"><a class="nyx-nav__link" href="#">Activity</a></li>
+        <li class="nyx-nav__item"><a class="nyx-nav__link" href="#">Settings</a></li>
+      </ul>
+
+      <p class="demo-label">Vertical filled</p>
+      <ul class="nyx-nav nyx-nav--vertical nyx-nav--filled" style="max-width: 12rem;">
+        <li class="nyx-nav__item"><a class="nyx-nav__link is-active" href="#" aria-current="page">Inbox</a></li>
+        <li class="nyx-nav__item"><a class="nyx-nav__link" href="#">Drafts</a></li>
+        <li class="nyx-nav__item"><a class="nyx-nav__link" href="#">Sent</a></li>
+      </ul>
+    </section>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <section class="demo-section" id="navbar">
+      <h2 class="nyx-fs-3xl">Navbar</h2>
+      <p class="demo-sub">Responsive navbar — the toggle appears below the <code>md</code> breakpoint (resize the window). Auto-bound by the JS runtime.</p>
+      <nav class="nyx-navbar nyx-navbar--sticky" aria-label="Primary">
+        <a class="nyx-navbar__brand" href="#">Nyxvirali</a>
+        <button class="nyx-navbar__toggle" aria-label="Toggle navigation" aria-controls="nb-menu" aria-expanded="false"></button>
+        <div class="nyx-navbar__menu" id="nb-menu">
+          <a class="nyx-navbar__link" href="#" aria-current="page">Home</a>
+          <a class="nyx-navbar__link" href="#">Docs</a>
+          <a class="nyx-navbar__link" href="#">Components</a>
+          <a class="nyx-navbar__link" href="#">Pricing</a>
+          <button class="nyx-btn nyx-btn--sm">Sign in</button>
+        </div>
+      </nav>
+    </section>
+
+    <!-- ===================== OFFCANVAS ===================== -->
+    <section class="demo-section" id="offcanvas">
+      <h2 class="nyx-fs-3xl">Offcanvas</h2>
+      <p class="demo-sub">Slide-in panels: start, end and bottom.</p>
+      <div class="demo-cluster">
+        <button class="nyx-btn nyx-btn--secondary" data-nyxvirali-offcanvas-open="oc-start">Start</button>
+        <button class="nyx-btn nyx-btn--secondary" data-nyxvirali-offcanvas-open="oc-end">End</button>
+        <button class="nyx-btn nyx-btn--secondary" data-nyxvirali-offcanvas-open="oc-bottom">Bottom</button>
+      </div>
+
+      <dialog class="nyx-offcanvas" id="oc-start" data-nyxvirali-offcanvas aria-labelledby="oc-start-title">
+        <header class="nyx-offcanvas__header"><h3 class="nyx-modal__title" id="oc-start-title">Start panel</h3><button class="nyx-modal__close" aria-label="Close" data-nyxvirali-offcanvas-close></button></header>
+        <div class="nyx-offcanvas__body"><p>Slides in from the inline-start edge.</p></div>
+      </dialog>
+      <dialog class="nyx-offcanvas nyx-offcanvas--end" id="oc-end" data-nyxvirali-offcanvas aria-labelledby="oc-end-title">
+        <header class="nyx-offcanvas__header"><h3 class="nyx-modal__title" id="oc-end-title">End panel</h3><button class="nyx-modal__close" aria-label="Close" data-nyxvirali-offcanvas-close></button></header>
+        <div class="nyx-offcanvas__body"><p>Slides in from the inline-end edge.</p></div>
+      </dialog>
+      <dialog class="nyx-offcanvas nyx-offcanvas--bottom" id="oc-bottom" data-nyxvirali-offcanvas aria-labelledby="oc-bottom-title">
+        <header class="nyx-offcanvas__header"><h3 class="nyx-modal__title" id="oc-bottom-title">Bottom sheet</h3><button class="nyx-modal__close" aria-label="Close" data-nyxvirali-offcanvas-close></button></header>
+        <div class="nyx-offcanvas__body"><p>A bottom sheet.</p></div>
+      </dialog>
+    </section>
+
+    <!-- ===================== PAGINATION ===================== -->
+    <section class="demo-section" id="pagination">
+      <h2 class="nyx-fs-3xl">Pagination</h2>
+      <p class="demo-sub">Page navigation with current and disabled states.</p>
+      <nav aria-label="Pagination">
+        <ul class="nyx-pagination">
+          <li><a class="nyx-pagination__link" href="#" aria-label="Previous">‹</a></li>
+          <li><a class="nyx-pagination__link" href="#">1</a></li>
+          <li><a class="nyx-pagination__link" href="#" aria-current="page">2</a></li>
+          <li><a class="nyx-pagination__link" href="#">3</a></li>
+          <li><a class="nyx-pagination__link" href="#">4</a></li>
+          <li><a class="nyx-pagination__link" href="#" aria-disabled="true">…</a></li>
+          <li><a class="nyx-pagination__link" href="#" aria-label="Next">›</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <!-- ===================== PLACEHOLDER ===================== -->
+    <section class="demo-section" id="placeholder">
+      <h2 class="nyx-fs-3xl">Placeholder</h2>
+      <p class="demo-sub">Responsive grid scaffolding with aspect-ratio cards.</p>
+      <div class="nyx-placeholder-grid">
+        <div class="nyx-card"><div class="nyx-placeholder-ratio"></div><div class="nyx-card__body"><span class="nyx-skeleton nyx-skeleton--title"></span><span class="nyx-skeleton nyx-skeleton--text"></span></div></div>
+        <div class="nyx-card"><div class="nyx-placeholder-ratio"></div><div class="nyx-card__body"><span class="nyx-skeleton nyx-skeleton--title"></span><span class="nyx-skeleton nyx-skeleton--text"></span></div></div>
+        <div class="nyx-card"><div class="nyx-placeholder-ratio"></div><div class="nyx-card__body"><span class="nyx-skeleton nyx-skeleton--title"></span><span class="nyx-skeleton nyx-skeleton--text"></span></div></div>
+      </div>
+    </section>
+
+    <!-- ===================== POPOVER ===================== -->
+    <section class="demo-section" id="popover">
+      <h2 class="nyx-fs-3xl">Popover</h2>
+      <p class="demo-sub">Native Popover API (<code>popovertarget</code>). No JS needed for show/hide.</p>
+      <div class="demo-cluster">
+        <button class="nyx-btn nyx-btn--secondary" popovertarget="demo-popover">Open popover</button>
+        <button class="nyx-btn nyx-btn--secondary" popovertarget="demo-popover-2" popovertargetaction="toggle">Toggle popover</button>
+      </div>
+      <div class="nyx-popover" id="demo-popover" popover>
+        <header class="nyx-popover__header">Popover title</header>
+        <div class="nyx-popover__body">A small floating panel anchored to its trigger.</div>
+        <footer class="nyx-popover__footer"><button class="nyx-btn nyx-btn--sm nyx-btn--secondary" popovertarget="demo-popover" popovertargetaction="hide">Close</button></footer>
+      </div>
+      <div class="nyx-popover" id="demo-popover-2" popover>
+        <div class="nyx-popover__body">Another popover, toggled by the second button.</div>
+      </div>
+    </section>
+
+    <!-- ===================== PROGRESS ===================== -->
+    <section class="demo-section" id="progress">
+      <h2 class="nyx-fs-3xl">Progress &amp; spinner</h2>
+      <p class="demo-sub">Determinate and indeterminate bars, plus spinners in three sizes.</p>
+
+      <p class="demo-label">Progress</p>
+      <div class="nyx-flow">
+        <div class="nyx-progress" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"><div style="--nyx-progress: 25%"></div></div>
+        <div class="nyx-progress nyx-progress--success"><div style="--nyx-progress: 50%"></div></div>
+        <div class="nyx-progress nyx-progress--warning"><div style="--nyx-progress: 75%"></div></div>
+        <div class="nyx-progress nyx-progress--danger"><div style="--nyx-progress: 90%"></div></div>
+        <div class="nyx-progress nyx-progress--sm"><div style="--nyx-progress: 40%"></div></div>
+        <div class="nyx-progress nyx-progress--lg"><div style="--nyx-progress: 60%"></div></div>
+        <div class="nyx-progress nyx-progress--indeterminate"><div></div></div>
+      </div>
+
+      <p class="demo-label" style="margin-block-start: 1rem;">Spinners</p>
+      <div class="demo-cluster">
+        <span class="nyx-spinner nyx-spinner--sm" role="status" aria-label="Loading"></span>
+        <span class="nyx-spinner" role="status" aria-label="Loading"></span>
+        <span class="nyx-spinner nyx-spinner--lg" role="status" aria-label="Loading"></span>
+      </div>
+    </section>
+
+    <!-- ===================== SKELETON ===================== -->
+    <section class="demo-section" id="skeleton">
+      <h2 class="nyx-fs-3xl">Skeleton</h2>
+      <p class="demo-sub">Loading placeholders. Honors reduced-motion (the shimmer stops and the bar becomes a flat color).</p>
+      <div class="nyx-row nyx-row--auto">
+        <div class="nyx-card" style="width: 16rem;">
+          <div class="nyx-card__body">
+            <span class="nyx-skeleton nyx-skeleton--title"></span>
+            <span class="nyx-skeleton nyx-skeleton--text"></span>
+            <span class="nyx-skeleton nyx-skeleton--text"></span>
+          </div>
+        </div>
+        <div class="nyx-card" style="width: 12rem;">
+          <div class="nyx-card__body nyx-cluster" style="gap: .75rem;">
+            <span class="nyx-skeleton nyx-skeleton--circle" style="width: 3rem; height: 3rem;"></span>
+            <span class="nyx-skeleton nyx-skeleton--text" style="width: 8rem;"></span>
+          </div>
+        </div>
+        <div class="nyx-cluster" style="align-items: flex-end;">
+          <span class="nyx-skeleton nyx-skeleton--sm" style="width: 4rem;"></span>
+          <span class="nyx-skeleton nyx-skeleton--md" style="width: 4rem;"></span>
+          <span class="nyx-skeleton nyx-skeleton--lg" style="width: 4rem;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TABLE ===================== -->
+    <section class="demo-section" id="table">
+      <h2 class="nyx-fs-3xl">Table</h2>
+      <p class="demo-sub">Default, striped and compact variants. Sortable headers carry <code>aria-sort</code>.</p>
+      <div class="nyx-table-wrap">
+        <table class="nyx-table nyx-table--striped">
+          <caption>Recent signups</caption>
+          <thead>
+            <tr>
+              <th aria-sort="ascending" scope="col">Name</th>
+              <th aria-sort="none" scope="col">Email</th>
+              <th aria-sort="none" scope="col">Role</th>
+              <th scope="col">Joined</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Ada Lovelace</td><td>ada@example.com</td><td>Admin</td><td>2026-11-01</td></tr>
+            <tr><td>Alan Turing</td><td>alan@example.com</td><td>Editor</td><td>2026-11-14</td></tr>
+            <tr><td>Grace Hopper</td><td>grace@example.com</td><td>Viewer</td><td>2026-12-02</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="demo-label" style="margin-block-start: 1rem;">Compact</p>
+      <div class="nyx-table-wrap">
+        <table class="nyx-table nyx-table--compact">
+          <thead><tr><th scope="col">ID</th><th scope="col">Status</th><th scope="col">Updated</th></tr></thead>
+          <tbody>
+            <tr><td>#1024</td><td><span class="nyx-badge nyx-badge--success">Active</span></td><td>2m ago</td></tr>
+            <tr><td>#1023</td><td><span class="nyx-badge nyx-badge--warning">Pending</span></td><td>1h ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== TABS ===================== -->
+    <section class="demo-section" id="tabs">
+      <h2 class="nyx-fs-3xl">Tabs</h2>
+      <p class="demo-sub">Keyboard-operable tablist (Arrow/Home/End). Panels are addressed via <code>aria-controls</code>.</p>
+      <div data-nyxvirali-tabs>
+        <div class="nyx-tabs" role="tablist">
+          <button class="nyx-tabs__tab" data-nyxvirali-tab id="tab-1" aria-controls="panel-1" aria-selected="true">Overview</button>
+          <button class="nyx-tabs__tab" data-nyxvirali-tab id="tab-2" aria-controls="panel-2">Profile</button>
+          <button class="nyx-tabs__tab" data-nyxvirali-tab id="tab-3" aria-controls="panel-3">Settings</button>
+        </div>
+        <div class="nyx-tabs__panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1"><p>Overview content: a summary of the account.</p></div>
+        <div class="nyx-tabs__panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden><p>Profile content: edit your display name and avatar.</p></div>
+        <div class="nyx-tabs__panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden><p>Settings content: preferences, security and notifications.</p></div>
+      </div>
+
+      <p class="demo-label" style="margin-block-start: 1.5rem;">Pills tabs</p>
+      <div data-nyxvirali-tabs>
+        <div class="nyx-tabs nyx-tabs--pills">
+          <button class="nyx-tabs__tab" data-nyxvirali-tab id="ptab-1" aria-controls="ppanel-1" aria-selected="true">First</button>
+          <button class="nyx-tabs__tab" data-nyxvirali-tab id="ptab-2" aria-controls="ppanel-2">Second</button>
+          <button class="nyx-tabs__tab" data-nyxvirali-tab id="ptab-3" aria-controls="ppanel-3">Third</button>
+        </div>
+        <div class="nyx-tabs__panel" id="ppanel-1" aria-labelledby="ptab-1"><p>First pill panel.</p></div>
+        <div class="nyx-tabs__panel" id="ppanel-2" aria-labelledby="ptab-2" hidden><p>Second pill panel.</p></div>
+        <div class="nyx-tabs__panel" id="ppanel-3" aria-labelledby="ptab-3" hidden><p>Third pill panel.</p></div>
+      </div>
+    </section>
+
+    <!-- ===================== TOAST ===================== -->
+    <section class="demo-section" id="toast">
+      <h2 class="nyx-fs-3xl">Toast</h2>
+      <p class="demo-sub">Imperative notifications via <code>toast()</code>. Renders into the <code>[data-nyxvirali-toast-region]</code> at the top of the page.</p>
+      <div class="demo-cluster">
+        <button class="nyx-btn nyx-btn--secondary" id="toast-default">Default toast</button>
+        <button class="nyx-btn nyx-btn--success" id="toast-success">Success toast</button>
+        <button class="nyx-btn nyx-btn--secondary" id="toast-warning">Warning toast</button>
+        <button class="nyx-btn nyx-btn--danger" id="toast-danger">Danger toast</button>
+        <button class="nyx-btn nyx-btn--secondary" id="toast-info">Info toast</button>
+      </div>
+    </section>
+
+    <!-- ===================== TOOLTIP ===================== -->
+    <section class="demo-section" id="tooltip">
+      <h2 class="nyx-fs-3xl">Tooltip</h2>
+      <p class="demo-sub">Pure-CSS tooltip via <code>data-tooltip</code>. Appears on hover and keyboard focus; hidden on touch and forced-colors.</p>
+      <div class="demo-cluster">
+        <button class="nyx-btn nyx-btn--secondary" data-tooltip="Save the current document">Save</button>
+        <button class="nyx-btn nyx-btn--secondary" data-tooltip="Delete is permanent">Delete</button>
+        <a class="nyx-btn nyx-btn--ghost" href="#" data-tooltip="Learn more in the docs">Help</a>
+      </div>
+    </section>
+
+    <!-- ===================== TREE ===================== -->
+    <section class="demo-section" id="tree">
+      <h2 class="nyx-fs-3xl">Tree</h2>
+      <p class="demo-sub">Keyboard-navigable tree (Arrow keys, Home/End). Expand/collapse via click or ArrowRight/ArrowLeft.</p>
+      <ul class="nyx-tree" data-nyxvirali-tree role="tree" style="max-width: 24rem;">
+        <li class="nyx-tree__item" role="none">
+          <button class="nyx-tree__node" data-nyxvirali-tree-node role="treeitem" aria-expanded="true" aria-current="true">src</button>
+          <ul class="nyx-tree__children" data-nyxvirali-tree-children role="group">
+            <li class="nyx-tree__item" role="none"><button class="nyx-tree__node" data-nyxvirali-tree-node role="treeitem">nyxvirali.scss</button></li>
+            <li class="nyx-tree__item" role="none">
+              <button class="nyx-tree__node" data-nyxvirali-tree-node role="treeitem" aria-expanded="false">components</button>
+              <ul class="nyx-tree__children" data-nyxvirali-tree-children role="group" hidden>
+                <li class="nyx-tree__item" role="none"><button class="nyx-tree__node" data-nyxvirali-tree-node role="treeitem">_button.scss</button></li>
+                <li class="nyx-tree__item" role="none"><button class="nyx-tree__node" data-nyxvirali-tree-node role="treeitem">_card.scss</button></li>
+              </ul>
+            </li>
+            <li class="nyx-tree__item" role="none">
+              <button class="nyx-tree__node" data-nyxvirali-tree-node role="treeitem" aria-expanded="false">abstracts</button>
+              <ul class="nyx-tree__children" data-nyxvirali-tree-children role="group" hidden>
+                <li class="nyx-tree__item" role="none"><button class="nyx-tree__node" data-nyxvirali-tree-node role="treeitem">_variables.scss</button></li>
+                <li class="nyx-tree__item" role="none"><button class="nyx-tree__node" data-nyxvirali-tree-node role="treeitem">_mixins.scss</button></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li class="nyx-tree__item" role="none"><button class="nyx-tree__node" data-nyxvirali-tree-node role="treeitem">package.json</button></li>
+        <li class="nyx-tree__item" role="none"><button class="nyx-tree__node" data-nyxvirali-tree-node role="treeitem">README.md</button></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="nyx-container" style="padding-block: 3rem; border-block-start: 1px solid var(--nyx-border);">
+    <div class="nyx-cluster nyx-cluster--between" style="flex-direction: column; gap: 1rem; align-items: flex-start;">
+      <div>
+        <p class="nyx-navbar__brand" style="margin-block-end: .25rem;">Nyxvirali CSS v1.0.2</p>
+        <p class="nyx-hint">Sass-first · WCAG 2.2 AA · zero runtime dependencies · MIT licensed.</p>
+      </div>
+      <nav aria-label="Compliance">
+        <ul class="nyx-nav nyx-nav--vertical nyx-nav--filled" style="max-width: none;">
+          <li class="nyx-nav__item"><a class="nyx-nav__link" href="../README.md">README</a></li>
+          <li class="nyx-nav__item"><a class="nyx-nav__link" href="../PRIVACY.md">Privacy</a></li>
+          <li class="nyx-nav__item"><a class="nyx-nav__link" href="../SECURITY.md">Security</a></li>
+          <li class="nyx-nav__item"><a class="nyx-nav__link" href="../COMPLIANCE.md">Compliance</a></li>
+          <li class="nyx-nav__item"><a class="nyx-nav__link" href="../THIRD_PARTY_LICENSES.md">Third-party licenses</a></li>
+          <li class="nyx-nav__item"><a class="nyx-nav__link" href="../CODE_OF_CONDUCT.md">Code of conduct</a></li>
+          <li class="nyx-nav__item"><a class="nyx-nav__link" href="../CHANGELOG.md">Changelog</a></li>
+          <li class="nyx-nav__item"><a class="nyx-nav__link" href="../LICENSE">MIT License</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <!--
+    Load the Nyxvirali CSS JS runtime as a classic <script> bundle
+    (js/nyxvirali.bundle.js = _instances.js + position.js + nyxvirali.js concatenated
+    with their ES `import`/`export` statements stripped). This loads from
+    file:// in every browser (Chrome, Firefox, Safari, Edge) — no local
+    server or --allow-file-access-from-files flag needed. The runtime
+    auto-initializes every data-nyxvirali-* component on DOMContentLoaded and
+    exposes the public API on window.Nyxvirali.
+  -->
+  <script src="../js/nyxvirali.bundle.js"></script>
+  <script>
+    // The classic bundle above runs synchronously and auto-inits on
+    // DOMContentLoaded (or immediately, since this script is at the end of
+    // <body>). Grab the demo-only helpers off window.Nyxvirali.
+    const { toast } = window.Nyxvirali;
+
+    // ---- Toast triggers ----
+    const toastButtons = [
+      ["#toast-default", "Saved to your drafts.", "default"],
+      ["#toast-success", "Changes saved successfully.", "success"],
+      ["#toast-warning", "Your trial ends in 3 days.", "warning"],
+      ["#toast-danger", "Could not connect to the server.", "danger"],
+      ["#toast-info", "A new version is available.", "info"]
+    ];
+    for (const [sel, msg, variant] of toastButtons) {
+      const el = document.querySelector(sel);
+      if (el) el.addEventListener("click", () => toast(msg, { variant, duration: 4000 }));
+    }
+
+    // ---- Root font-size demo control (NOT part of the framework) ----
+    const range = document.getElementById("font-size-range");
+    const out = document.getElementById("font-size-out");
+    if (range && out) {
+      range.addEventListener("input", () => {
+        document.documentElement.style.fontSize = range.value + "px";
+        out.value = range.value + "px";
+      });
+    }
+
+    // ---- RTL toggle (demonstrates logical-property reflow) ----
+    const rtlBtn = document.getElementById("rtl-toggle");
+    if (rtlBtn) {
+      rtlBtn.addEventListener("click", () => {
+        const rtl = document.documentElement.dir !== "rtl";
+        document.documentElement.dir = rtl ? "rtl" : "ltr";
+        rtlBtn.setAttribute("aria-pressed", String(rtl));
+        rtlBtn.textContent = rtl ? "Toggle LTR" : "Toggle RTL";
+      });
+    }
+
+    // ---- Reduced-motion simulation toggle ----
+    // Toggles a class on <html> that forces animations off for the demo
+    // (the framework already honors prefers-reduced-motion automatically;
+    // this control lets you preview that behaviour without changing OS settings).
+    const rmBtn = document.getElementById("reduce-motion-toggle");
+    if (rmBtn) {
+      const motionStyle = document.createElement("style");
+      motionStyle.id = "demo-forced-reduce-motion";
+      motionStyle.textContent = "* { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }";
+      rmBtn.addEventListener("click", () => {
+        const on = !document.getElementById("demo-forced-reduce-motion");
+        if (on) document.head.appendChild(motionStyle); else motionStyle.remove();
+        rmBtn.setAttribute("aria-pressed", String(on));
+      });
+    }
+
+    // ---- Modal return-value demo ----
+    document.addEventListener("nyxvirali:modal:close", (event) => {
+      if (event.detail?.returnValue === "confirm") {
+        toast("Confirmed.", { variant: "success", duration: 3000 });
+      }
+    });
+  </script>
+</body>
+</html>

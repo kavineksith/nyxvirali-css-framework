@@ -1,0 +1,12 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}card { @include nyx-surface("lg", "sm"); overflow: hidden; min-width: 0; }
+  .#{$nyx-prefix}card__header, .#{$nyx-prefix}card__footer { padding: 1rem 1.25rem; }
+  .#{$nyx-prefix}card__header { border-block-end: 0.0625rem solid var(--nyx-border); }
+  .#{$nyx-prefix}card__footer { border-block-start: 0.0625rem solid var(--nyx-border); }
+  .#{$nyx-prefix}card__body { padding: 1.25rem; }
+  .#{$nyx-prefix}card__title { margin: 0 0 .5rem; font-size: var(--nyx-fs-xl); font-weight: 600; }
+  .#{$nyx-prefix}card__text { color: var(--nyx-text-muted); }
+  .#{$nyx-prefix}card--hoverable { @include nyx-transition(transform, box-shadow); &:hover { transform: translateY(-0.125rem); box-shadow: var(--nyx-shadow-lg); } }
+}

@@ -1,0 +1,8 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}datepicker::-webkit-calendar-picker-indicator { padding: .25rem; border-radius: var(--nyx-radius-sm); cursor: pointer; opacity: .75; }
+  .#{$nyx-prefix}datepicker::-webkit-calendar-picker-indicator:hover { background: var(--nyx-surface-sunken); opacity: 1; }
+  .#{$nyx-prefix}datepicker--range { display: flex; align-items: center; gap: .5rem; }
+  .#{$nyx-prefix}datepicker--range > input { min-width: 0; flex: 1 1 0; }
+}

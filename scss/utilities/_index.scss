@@ -1,0 +1,20 @@
+@use "../abstracts" as *;
+@use "api";
+@use "extended";
+@use "links";
+@use "ratio";
+
+@layer nyxvirali.utilities {
+  // Helper aliases come first so generated utilities (e.g. `.nyx-border-2`,
+  // `.nyx-rounded-lg`, `.nyx-w-full`) win the cascade at equal specificity.
+  @include api.nyx-generate-helpers();
+  @include api.nyx-generate-utilities();
+  @include extended.nyx-generate-extended();
+  @include api.nyx-generate-spacing();
+  @include extended.nyx-generate-palette();
+  @include extended.nyx-generate-divide();
+  @include extended.nyx-generate-border-sides();
+  @include extended.nyx-generate-ring();
+  @include extended.nyx-generate-gradients();
+  @include extended.nyx-generate-interaction-variants();
+}

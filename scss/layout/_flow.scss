@@ -1,0 +1,19 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.layout {
+  .#{$nyx-prefix}flow > * + * { margin-block-start: var(--nyx-flow, 1em); }
+  .#{$nyx-prefix}flow--sm { --nyx-flow: .5rem; }
+  .#{$nyx-prefix}flow--lg { --nyx-flow: 1.5rem; }
+  .#{$nyx-prefix}stack { display: flex; flex-direction: column; gap: var(--nyx-stack, 1rem); }
+  .#{$nyx-prefix}stack--sm { --nyx-stack: .5rem; }
+  .#{$nyx-prefix}stack--lg { --nyx-stack: 1.5rem; }
+  .#{$nyx-prefix}cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nyx-cluster, 1rem); }
+  .#{$nyx-prefix}cluster--between { justify-content: space-between; }
+  .#{$nyx-prefix}cluster--center { justify-content: center; }
+  .#{$nyx-prefix}cluster--sm { --nyx-cluster: .5rem; }
+  .#{$nyx-prefix}sidebar { display: flex; flex-wrap: wrap; gap: var(--nyx-gutter); }
+  .#{$nyx-prefix}sidebar > :first-child { flex: 1 1 var(--nyx-sidebar-width, 18rem); }
+  .#{$nyx-prefix}sidebar > :last-child { flex: 999 1 55%; min-inline-size: min(100%, 20rem); }
+  .#{$nyx-prefix}switcher { display: flex; flex-wrap: wrap; gap: var(--nyx-gutter); }
+  .#{$nyx-prefix}switcher > * { flex: 1 1 calc((var(--nyx-switch-at, 30rem) - 100%) * 999); min-width: 0; }
+}

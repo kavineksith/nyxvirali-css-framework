@@ -1,0 +1,22 @@
+@use "nyxvirali-css-framework/scss/abstracts" as *;
+
+@layer nyxvirali.utilities {
+  .#{$nyx-prefix}container-query { container-type: inline-size; }
+  @each $name, $width in $nyx-breakpoints {
+    .#{$nyx-prefix}container-#{$name} { container-type: inline-size; container-name: nyx-#{$name}; }
+    @container nyx-#{$name} (min-width: #{$width}) {
+      .\@#{$name}\:nyx-d-none { display: none !important; }
+      .\@#{$name}\:nyx-d-block { display: block !important; }
+      .\@#{$name}\:nyx-d-flex { display: flex !important; }
+      .\@#{$name}\:nyx-d-grid { display: grid !important; }
+      .\@#{$name}\:nyx-grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .\@#{$name}\:nyx-grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+      .\@#{$name}\:nyx-grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    }
+  }
+  @container (min-width: 30rem) {
+    .\@container\:nyx-flex { display: flex !important; }
+    .\@container\:nyx-grid { display: grid !important; }
+    .\@container\:nyx-hide { display: none !important; }
+  }
+}

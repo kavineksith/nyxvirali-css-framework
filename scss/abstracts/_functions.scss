@@ -1,0 +1,51 @@
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "sass:list";
+@use "custom" as *;
+@use "variables" as v;
+
+@function nyx-get($map, $keys...) {
+  @each $key in $keys {
+    @if meta.type-of($map) != "map" or not map.has-key($map, $key) {
+      @error "nyx-get: key `#{$key}` not found.";
+    }
+    $map: map.get($map, $key);
+  }
+  @return $map;
+}
+
+@function nyx-rem($value, $base: 1rem) {
+  @if math.is-unitless($value) { @return math.div($value * 0.0625rem, $base) * 1rem; }
+  @return math.div($value, $base) * 1rem;
+}
+
+@function nyx-fluid($min, $max, $min-vw: 20rem, $max-vw: 80rem) {
+  @if $max < $min { @error "nyx-fluid: max must be greater than or equal to min."; }
+  $mn: math.div($min, 0.0625rem);
+  $mx: math.div($max, 0.0625rem);
+  $lv: math.div($min-vw, 0.0625rem);
+  $hv: math.div($max-vw, 0.0625rem);
+  $slope: math.div($mx - $mn, $hv - $lv);
+  $intercept: $mn - ($slope * $lv);
+  @return clamp(#{$min}, calc(#{$slope * 100}vw + #{$intercept * 1px}), #{$max});
+}
+
+@function nyx-space($key) {
+  @if not map.has-key(v.$nyx-spacers, $key) { @error "Unknown Nyxvirali spacing step: #{$key}."; }
+  @return map.get(v.$nyx-spacers, $key);
+}
+
+@function nyx-fs($key) {
+  @if not map.has-key($nyx-font-sizes, $key) { @error "Unknown Nyxvirali font size: #{$key}."; }
+  // The font-size map stores ready-made `clamp(min, preferred, max)` values,
+  // so the token is emitted verbatim — no pair unpacking or interpolation
+  // here. `$nyx-enable-fluid` is honoured by the map author: set it false and
+  // override `$nyx-font-sizes` with fixed sizes if you want non-fluid output.
+  @return map.get($nyx-font-sizes, $key);
+}
+
+@function nyx-imp() {
+  @if v.$nyx-utility-important { @return " !important"; }
+  @return "";
+}

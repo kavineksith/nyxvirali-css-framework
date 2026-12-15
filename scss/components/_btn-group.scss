@@ -1,0 +1,17 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}btn-group { display: inline-flex; vertical-align: middle; isolation: isolate; }
+  .#{$nyx-prefix}btn-group > .#{$nyx-prefix}btn { position: relative; border-radius: 0; margin-inline-start: -0.0625rem; }
+  .#{$nyx-prefix}btn-group > .#{$nyx-prefix}btn:first-child { margin-inline-start: 0; border-start-start-radius: var(--nyx-control-radius); border-end-start-radius: var(--nyx-control-radius); }
+  .#{$nyx-prefix}btn-group > .#{$nyx-prefix}btn:last-child { border-start-end-radius: var(--nyx-control-radius); border-end-end-radius: var(--nyx-control-radius); }
+  .#{$nyx-prefix}btn-group > .#{$nyx-prefix}btn:focus-visible,
+  .#{$nyx-prefix}btn-group > .#{$nyx-prefix}btn:hover,
+  .#{$nyx-prefix}btn-group > .#{$nyx-prefix}btn:active { z-index: 1; }
+  .#{$nyx-prefix}btn-group--vertical { flex-direction: column; }
+  .#{$nyx-prefix}btn-group--vertical > .#{$nyx-prefix}btn { width: 100%; margin-block-start: -0.0625rem; margin-inline-start: 0; }
+  .#{$nyx-prefix}btn-group--vertical > .#{$nyx-prefix}btn:first-child { margin-block-start: 0; border-radius: var(--nyx-control-radius) var(--nyx-control-radius) 0 0; }
+  .#{$nyx-prefix}btn-group--vertical > .#{$nyx-prefix}btn:last-child { border-radius: 0 0 var(--nyx-control-radius) var(--nyx-control-radius); }
+  .#{$nyx-prefix}btn-group--sm > .#{$nyx-prefix}btn { min-height: 2rem; padding-inline: .5rem; font-size: var(--nyx-fs-xs); }
+  .#{$nyx-prefix}btn-group--lg > .#{$nyx-prefix}btn { min-height: 3rem; padding-inline: 1.25rem; font-size: var(--nyx-fs-base); }
+}

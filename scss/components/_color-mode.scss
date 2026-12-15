@@ -1,0 +1,7 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}color-mode { display: inline-flex; gap: .125rem; padding: .125rem; background: var(--nyx-surface-sunken); border: 0.0625rem solid var(--nyx-border); border-radius: var(--nyx-radius-full); }
+  .#{$nyx-prefix}color-mode__btn { display: inline-grid; place-items: center; width: 2rem; height: 2rem; padding: 0; color: var(--nyx-text-muted); background: transparent; border: 0; border-radius: 50%; cursor: pointer; @include nyx-focus-ring(0.0625rem); }
+  .#{$nyx-prefix}color-mode__btn[aria-pressed="true"] { color: var(--nyx-primary); background: var(--nyx-surface-raised); box-shadow: var(--nyx-shadow-sm); }
+}

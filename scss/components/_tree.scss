@@ -1,0 +1,11 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}tree { padding: 0; margin: 0; list-style: none; font-size: var(--nyx-fs-sm); }
+  .#{$nyx-prefix}tree__children { padding-inline-start: 1.25rem; margin: 0; list-style: none; }
+  .#{$nyx-prefix}tree__node { display: flex; align-items: center; gap: .5rem; width: 100%; padding: .375rem .5rem; color: var(--nyx-text); background: transparent; border: 0; border-radius: var(--nyx-radius-sm); text-align: start; cursor: pointer; &:hover { background: var(--nyx-surface-sunken); } @include nyx-focus-ring(0.0625rem); }
+  .#{$nyx-prefix}tree__node[aria-expanded]::before { content: ""; width: .45rem; height: .45rem; border-inline-end: 0.125rem solid currentColor; border-block-end: 0.125rem solid currentColor; rotate: -45deg; transition: rotate var(--nyx-duration) var(--nyx-ease); }
+  .#{$nyx-prefix}tree__node[aria-expanded="true"]::before { rotate: 45deg; }
+  .#{$nyx-prefix}tree__node[aria-current="true"] { color: var(--nyx-primary); background: var(--nyx-primary-subtle); font-weight: 600; }
+  @include nyx-motion-reduce { .#{$nyx-prefix}tree__node[aria-expanded]::before { transition: none; } }
+}

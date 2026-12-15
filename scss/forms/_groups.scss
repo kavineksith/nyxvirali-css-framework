@@ -1,0 +1,6 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}input-group--sm > :is(.#{$nyx-prefix}input, .#{$nyx-prefix}select, .#{$nyx-prefix}textarea, .#{$nyx-prefix}input-group__addon, .#{$nyx-prefix}btn) { min-height: 2rem; padding-block: .25rem; padding-inline: .5rem; font-size: var(--nyx-fs-xs); }
+  .#{$nyx-prefix}input-group--lg > :is(.#{$nyx-prefix}input, .#{$nyx-prefix}select, .#{$nyx-prefix}textarea, .#{$nyx-prefix}input-group__addon, .#{$nyx-prefix}btn) { min-height: 3rem; padding-inline: 1rem; font-size: var(--nyx-fs-base); }
+}

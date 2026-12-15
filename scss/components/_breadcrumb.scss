@@ -1,0 +1,9 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: 0; margin: 0 0 1rem; list-style: none; font-size: var(--nyx-fs-sm); }
+  .#{$nyx-prefix}breadcrumb__item { display: inline-flex; align-items: center; gap: .5rem; color: var(--nyx-text-muted); }
+  .#{$nyx-prefix}breadcrumb__item + .#{$nyx-prefix}breadcrumb__item::before { content: "/"; margin-inline-end: .5rem; color: var(--nyx-text-subtle); }
+  .#{$nyx-prefix}breadcrumb__item[aria-current="page"] { color: var(--nyx-text); font-weight: 600; }
+  .#{$nyx-prefix}breadcrumb__link { color: inherit; text-decoration: none; &:hover { color: var(--nyx-primary); text-decoration: underline; } @include nyx-focus-ring(0.0625rem); }
+}

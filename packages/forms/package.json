@@ -1,0 +1,15 @@
+{
+  "name": "nyxvirali-css-framework-forms",
+  "version": "1.0.1",
+  "description": "An opinionated accessible form reset for Nyxvirali CSS.",
+  "license": "MIT",
+  "sass": "scss/_index.scss",
+  "exports": {
+    ".": {
+      "sass": "./scss/_index.scss"
+    }
+  },
+  "peerDependencies": {
+    "nyxvirali-css-framework": "^1.0.0"
+  }
+}

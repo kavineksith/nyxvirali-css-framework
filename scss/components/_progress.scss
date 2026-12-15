@@ -1,0 +1,18 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}progress { width: 100%; height: .5rem; overflow: hidden; background: var(--nyx-surface-sunken); border-radius: var(--nyx-radius-full); }
+  .#{$nyx-prefix}progress > * { display: block; width: var(--nyx-progress, 0%); height: 100%; background: var(--nyx-primary); border-radius: inherit; @include nyx-transition(width); }
+  .#{$nyx-prefix}progress--success > * { background: var(--nyx-success); }
+  .#{$nyx-prefix}progress--warning > * { background: var(--nyx-warning); }
+  .#{$nyx-prefix}progress--danger > * { background: var(--nyx-danger); }
+  .#{$nyx-prefix}progress--sm { height: .25rem; }
+  .#{$nyx-prefix}progress--lg { height: .75rem; }
+  .#{$nyx-prefix}progress--indeterminate > * { width: 40%; animation: nyx-progress-slide 1.2s var(--nyx-ease) infinite; }
+  @keyframes nyx-progress-slide { from { transform: translateX(-120%); } to { transform: translateX(280%); } }
+  .#{$nyx-prefix}spinner { display: inline-block; width: 1.5rem; height: 1.5rem; border: 0.125rem solid color-mix(in srgb, currentColor 25%, transparent); border-block-start-color: currentColor; border-radius: 50%; animation: nyx-spin .7s linear infinite; }
+  .#{$nyx-prefix}spinner--sm { width: 1rem; height: 1rem; }
+  .#{$nyx-prefix}spinner--lg { width: 2.5rem; height: 2.5rem; border-width: 0.1875rem; }
+  @keyframes nyx-spin { to { transform: rotate(360deg); } }
+  @include nyx-motion-reduce { .#{$nyx-prefix}spinner { animation: none; border-block-start-color: var(--nyx-text-subtle); } .#{$nyx-prefix}progress--indeterminate > * { animation: none; width: 100%; opacity: .4; } }
+}

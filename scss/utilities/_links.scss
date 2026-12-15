@@ -1,0 +1,21 @@
+@use "sass:list";
+@use "../abstracts" as *;
+@use "api";
+
+@layer nyxvirali.utilities {
+  @each $name in (primary, success, warning, danger, info) {
+    $class: "#{$nyx-prefix}link-#{$name}";
+    @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, $class) {
+      .#{$class} {
+        color: var(--nyx-#{$name});
+        text-decoration-color: transparent;
+        @include nyx-transition(color, text-decoration-color);
+        &:hover { color: color-mix(in srgb, var(--nyx-#{$name}) 82%, var(--nyx-text)); text-decoration: underline; text-underline-offset: .15em; }
+      }
+    }
+  }
+  @if not api.$nyx-jit-enabled or list.index(api.$nyx-jit-keep, "#{$nyx-prefix}stretched-link") {
+    .#{$nyx-prefix}stretched-link { position: static; }
+    .#{$nyx-prefix}stretched-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  }
+}

@@ -1,0 +1,12 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}floating { position: relative; }
+  .#{$nyx-prefix}floating > :is(.#{$nyx-prefix}input, .#{$nyx-prefix}select, .#{$nyx-prefix}textarea) { min-height: 3.25rem; padding-block: 1.25rem .5rem; }
+  .#{$nyx-prefix}floating > .#{$nyx-prefix}label { position: absolute; inset-block-start: .95rem; inset-inline-start: .75rem; z-index: 1; padding-inline: .125rem; color: var(--nyx-text-subtle); background: var(--nyx-surface); font-size: var(--nyx-fs-sm); line-height: 1.25; pointer-events: none; transform-origin: top left; transition: transform var(--nyx-duration) var(--nyx-ease), color var(--nyx-duration) var(--nyx-ease), font-size var(--nyx-duration) var(--nyx-ease); }
+  .#{$nyx-prefix}floating > :is(.#{$nyx-prefix}input, .#{$nyx-prefix}textarea):focus + .#{$nyx-prefix}label,
+  .#{$nyx-prefix}floating > :is(.#{$nyx-prefix}input, .#{$nyx-prefix}textarea):not(:placeholder-shown) + .#{$nyx-prefix}label,
+  .#{$nyx-prefix}floating > .#{$nyx-prefix}select:focus + .#{$nyx-prefix}label { transform: translateY(-.65rem); font-size: var(--nyx-fs-xs); color: var(--nyx-primary); }
+  .#{$nyx-prefix}floating > .#{$nyx-prefix}select:valid + .#{$nyx-prefix}label { transform: translateY(-.65rem); font-size: var(--nyx-fs-xs); }
+  @include nyx-motion-reduce { .#{$nyx-prefix}floating > .#{$nyx-prefix}label { transition: none; } }
+}

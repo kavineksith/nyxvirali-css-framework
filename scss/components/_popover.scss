@@ -1,0 +1,11 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}popover { position: fixed; inset: auto; width: min(20rem, calc(100vw - 2rem)); max-height: min(70vh, 30rem); overflow: auto; margin: 0; padding: 0; color: var(--nyx-text); background: var(--nyx-surface-overlay); border: 0.0625rem solid var(--nyx-border); border-radius: var(--nyx-radius-md); box-shadow: var(--nyx-shadow-lg); z-index: var(--nyx-z-popover); }
+  .#{$nyx-prefix}popover:popover-open { animation: nyx-pop-in var(--nyx-duration) var(--nyx-ease); }
+  .#{$nyx-prefix}popover__header { padding: .75rem 1rem; border-block-end: 0.0625rem solid var(--nyx-border); font-weight: 600; font-size: var(--nyx-fs-sm); }
+  .#{$nyx-prefix}popover__body { padding: 1rem; font-size: var(--nyx-fs-sm); }
+  .#{$nyx-prefix}popover__footer { display: flex; justify-content: flex-end; gap: .5rem; padding: .75rem 1rem; border-block-start: 0.0625rem solid var(--nyx-border); }
+  @keyframes nyx-pop-in { from { opacity: 0; scale: .97; } to { opacity: 1; scale: 1; } }
+  @include nyx-motion-reduce { .#{$nyx-prefix}popover:popover-open { animation: none; } }
+}

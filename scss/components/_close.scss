@@ -1,0 +1,16 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}close { --_size: 2rem; display: inline-grid; place-items: center; width: var(--_size); height: var(--_size); padding: 0; color: var(--nyx-text-muted); background: transparent; border: 0; border-radius: var(--nyx-radius-md); cursor: pointer; @include nyx-focus-ring(); @include nyx-transition(background-color, color); }
+  .#{$nyx-prefix}close::before { content: ""; width: 45%; height: 45%; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2l12 12M14 2L2 14' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .#{$nyx-prefix}close:hover { color: var(--nyx-text); background: var(--nyx-surface-sunken); }
+  .#{$nyx-prefix}close--sm { --_size: 1.5rem; }
+  .#{$nyx-prefix}close--lg { --_size: 3rem; }
+  .#{$nyx-prefix}close--white { color: #fff; }
+  // Size-pinned buttons must re-assert the touch target on phones (see the
+  // button partial for the cascade rationale); the small variant is included
+  // because dismiss controls are primary touch targets.
+  @media (pointer: coarse) {
+    .#{$nyx-prefix}close, .#{$nyx-prefix}close--sm { --_size: #{$nyx-touch-target}; }
+  }
+}

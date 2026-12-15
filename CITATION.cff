@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Nyxvirali CSS in your work, please cite it as below."
+title: "Nyxvirali CSS"
+type: software
+authors:
+  - family-names: "Eksith"
+    given-names: "Kavin"
+repository-code: "https://github.com/kavineksith/nyxvirali-css-framework"
+version: "1.0.2"
+date-released: "2026-12-10"
+license: MIT
+keywords:
+  - css-framework
+  - sass
+  - accessibility
+  - design-system
+  - frontend

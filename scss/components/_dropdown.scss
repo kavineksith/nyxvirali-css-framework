@@ -1,0 +1,10 @@
+@use "../abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}dropdown { position: relative; display: inline-block; }
+  .#{$nyx-prefix}dropdown__menu { position: absolute; inset-block-start: calc(100% + .375rem); inset-inline-start: 0; z-index: var(--nyx-z-dropdown); min-width: 12rem; max-height: min(70vh, 24rem); overflow: auto; padding: .375rem; margin: 0; list-style: none; background: var(--nyx-surface-overlay); border: 0.0625rem solid var(--nyx-border); border-radius: var(--nyx-radius-md); box-shadow: var(--nyx-shadow-lg); }
+  .#{$nyx-prefix}dropdown__menu[hidden] { display: none; }
+  .#{$nyx-prefix}dropdown__item { display: flex; align-items: center; gap: .5rem; width: 100%; padding: .5rem .75rem; color: var(--nyx-text); background: transparent; border: 0; border-radius: var(--nyx-radius-sm); font-size: var(--nyx-fs-sm); text-align: start; text-decoration: none; cursor: pointer; &:hover, &:focus-visible { background: var(--nyx-surface-sunken); } }
+  .#{$nyx-prefix}dropdown__item--danger { color: var(--nyx-danger); }
+  .#{$nyx-prefix}dropdown__divider { height: 0.0625rem; margin: .375rem 0; background: var(--nyx-border); }
+}

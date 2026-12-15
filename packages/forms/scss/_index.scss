@@ -1,0 +1,17 @@
+@use "nyxvirali-css-framework/scss/abstracts" as *;
+
+@layer nyxvirali.components {
+  .#{$nyx-prefix}form-reset {
+    :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea) {
+      display: block; width: 100%; min-height: var(--nyx-control-height); padding: .5rem .75rem;
+      color: var(--nyx-text); background: var(--nyx-surface); border: 1px solid var(--nyx-border-strong);
+      border-radius: var(--nyx-control-radius); font: inherit;
+      &:focus { outline: 0; border-color: var(--nyx-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--nyx-primary) 24%, transparent); }
+      &:disabled { opacity: .65; background: var(--nyx-surface-sunken); cursor: not-allowed; }
+    }
+    :is(input[type="checkbox"], input[type="radio"]) { width: 1.15rem; height: 1.15rem; accent-color: var(--nyx-primary); vertical-align: middle; }
+    input[type="radio"] { border-radius: 50%; }
+    textarea { min-height: 7rem; resize: vertical; }
+    label { display: block; margin-block-end: .375rem; font-size: var(--nyx-fs-sm); font-weight: 600; }
+  }
+}
