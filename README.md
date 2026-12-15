@@ -40,19 +40,6 @@ That's it — no build step, no bundler, no CDN required. For Sass-source integr
 @use "nyxvirali-css-framework/scss/nyxvirali" as *;
 ```
 
-### npm (secondary)
-
-If you prefer a package manager, Nyxvirali CSS is also installable from npm. Note that the framework is distributed **primarily as a self-contained archive**; the npm package is a convenience mirror.
-
-```bash
-npm install nyxvirali-css-framework
-```
-
-```html
-<link rel="stylesheet" href="node_modules/nyxvirali-css-framework/dist/nyxvirali.min.css">
-<script type="module" src="node_modules/nyxvirali-css-framework/js/nyxvirali.js"></script>
-```
-
 ## Compliance & privacy
 
 Nyxvirali CSS is built to be safe to drop into any page — including regulated, accessibility-audited and privacy-sensitive contexts.
