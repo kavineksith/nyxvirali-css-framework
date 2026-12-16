@@ -20,7 +20,9 @@ async function compile(input, output, minified = false) {
     quietDeps: true,
   });
   const plugins = [autoprefixer({ overrideBrowserslist: ["last 2 versions", "not dead"] })];
-  if (minified) plugins.push(cssnano({ preset: "default" }));
+  // cssnano 10 runs the default preset automatically when `preset` is omitted;
+  // passing a preset name now throws (it expects a preset function, not a string).
+  if (minified) plugins.push(cssnano());
   const result = await postcss(plugins).process(compiled.css, {
     from: source,
     to: destination,

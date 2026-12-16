@@ -67,7 +67,8 @@ const purge = await new PurgeCSS().purge({
   variables: false,
 });
 const output = path.join(root, "dist", "nyxvirali.purged.css");
-const processed = await postcss([autoprefixer(), cssnano({ preset: "default" })]).process(purge[0].css, {
+// cssnano 10 runs the default preset automatically when `preset` is omitted.
+const processed = await postcss([autoprefixer(), cssnano()]).process(purge[0].css, {
   from: cssPath,
   to: output,
   map: false,

@@ -19,7 +19,8 @@ const compiled = await sass.compileAsync(source, {
 async function writeBundle(filename, minified = false) {
   const destination = path.join(dist, filename);
   const plugins = [autoprefixer({ overrideBrowserslist: ["last 2 versions", "not dead"] })];
-  if (minified) plugins.push(cssnano({ preset: "default" }));
+  // cssnano 10 runs the default preset automatically when `preset` is omitted.
+  if (minified) plugins.push(cssnano());
   const result = await postcss(plugins).process(compiled.css, {
     from: source,
     to: destination,

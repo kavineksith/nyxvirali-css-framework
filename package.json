@@ -76,10 +76,10 @@
   },
   "devDependencies": {
     "autoprefixer": "^10.4.20",
-    "cssnano": "^7.0.6",
+    "cssnano": "^10.1.1",
     "playwright": "^1.65.2",
     "postcss": "^8.4.49",
-    "purgecss": "^6.0.0",
+    "purgecss": "^9.1.0",
     "sass": "^1.83.0"
   },
   "engines": {
